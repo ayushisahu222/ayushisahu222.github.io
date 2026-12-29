@@ -26,14 +26,12 @@ a{color:inherit}
 </head>
 <body>
 <style>
-.ribbon{height:18px;background:linear-gradient(90deg,var(--rose) 0 22%,var(--orange) 0 38%,var(--olive) 0 63%,var(--pink) 0 74%,var(--jam) 0 90%,#000 0)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;position:relative;z-index:2}
 .top a{text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
 .top a:hover{text-decoration:underline;text-underline-offset:4px}
 .top .me{font:24px/1 "Lilita One","Arial Black",sans-serif}
 .top nav{display:flex;gap:22px}
 </style>
-<div class="ribbon"></div>
 <header class="wrap top">
   <a class="me" href="#home">Ayushi Sahu</a>
   <nav aria-label="Main"><a href="#about">About</a><a href="#contact">Contact</a></nav>
@@ -124,7 +122,6 @@ a{color:inherit}
 .more li{width:auto!important;margin:0!important}
 @media(max-width:700px){.more ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
 .gos{display:flex;gap:10px}
-.lead a{font-weight:600;text-underline-offset:4px}
 .post a.go{text-decoration:none;display:grid;place-items:center;width:46px;height:46px;margin-top:14px;border:2px solid #000;border-radius:50%;transition:background .15s,color .15s}
 .post a.go svg{width:23px;height:23px;aspect-ratio:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .post a.go:active{background:var(--c);color:var(--t,#000)}
@@ -133,7 +130,7 @@ a{color:inherit}
 <section class="view" id="side-quests" style="--c:var(--olive)" hidden>
   <div class="wrap"><a class="back" href="#home">Back to all folders</a><br><div class="tab"><h2 tabindex="-1">Side Quests</h2></div></div>
   <div class="panel"><div class="wrap">
-    <p class="lead">Projects I build for fun. <a href="https://github.com/ayushisahu222?tab=repositories" target="_blank" rel="noopener">See them all on GitHub</a></p>
+    <p class="lead">What I don’t do at work, I do at home.</p>
     <div id="quests"></div>
   </div></div>
 </section>
@@ -148,7 +145,7 @@ a{color:inherit}
 <section class="view" id="do-you-read" style="--c:var(--orange)" hidden>
   <div class="wrap"><a class="back" href="#home">Back to all folders</a><br><div class="tab"><h2 tabindex="-1">Do you read?</h2></div></div>
   <div class="panel"><div class="wrap">
-    <p class="lead">Because I write, at Lipgloss &amp; Linux. <a href="https://substack.com/@lipglossandlinux" target="_blank" rel="noopener">Follow me on Substack</a></p>
+    <p class="lead">Because I write...</p>
     <div id="articles"></div>
   </div></div>
 </section>
@@ -159,7 +156,7 @@ a{color:inherit}
 <section class="view" id="pointless-but-fun" style="--c:var(--rose);--t:var(--paper)" hidden>
   <div class="wrap"><a class="back" href="#home">Back to all folders</a><br><div class="tab"><h2 tabindex="-1">Pointless but Fun</h2></div></div>
   <div class="panel"><div class="wrap">
-    <p class="lead">Hardware projects I build with Arduino and ESP32 boards. <a href="https://www.instagram.com/lipglossandlinux/" target="_blank" rel="noopener">Follow along on Instagram</a></p>
+    <p class="lead">A little bit of whimsy killed no one!</p>
     <div id="posts"></div>
   </div></div>
 </section>
@@ -183,7 +180,6 @@ a{color:inherit}
     <p class="end"><button class="napper" id="nap" type="button">Ask him to sleep</button></p>
   </div>
 </footer>
-<div class="ribbon"></div>
 
 <style>
 .bye{margin-bottom:.22em}
