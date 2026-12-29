@@ -1,335 +1,533 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ayushi Sahu — Applied AI | OMSCS @ Georgia Tech</title>
-<meta name="description" content="Building AI systems and exploring the operating systems, distributed systems, and infrastructure that power them. Projects, notes, and experiments by Ayushi Sahu.">
+<meta charset="utf-8">
+<title>Ayushi Sahu</title>
+<meta name="claude:search" content="Ayushi Sahu's personal portfolio website, built around three frosted-glass folders with picture cards: Side Quests for GitHub projects, Do you read? for Substack articles from Lipgloss &amp; Linux, and Pointless but Fun for Arduino hardware projects shown on Instagram. A brown poodle called Paris runs, jumps on the folders and fetches a ball that visitors can grab and throw. The home page shows the newest thing from each folder. Chunky white 3D block lettering with black slanted shadows and bold magenta, yellow, green and red poster shapes on a plain white page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
 <style>
-:root{
-  --sky1:#8f7fd6; --sky2:#c39ae0; --sky3:#f0a9c8; --sky4:#ffc9a3; --sky5:#ffe7c2;
-  --paper:#f5f0fb; --paper2:#ede6f8;
-  --ink:#3c3577; --muted:#7d77ad; --soft:#a49ecf;
-  --coral:#ff8a70; --gold:#ffb964; --peri:#8f88e2; --rose:#f2a2c4;
-  --white:#fffdfb;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
-.wrap{max-width:980px;margin:0 auto;padding:0 24px}
-section{padding:80px 0;position:relative}
-
-/* ═════════ NAV ═════════ */
-nav{position:fixed;top:0;left:0;right:0;z-index:60;padding:18px 30px;display:flex;justify-content:space-between;align-items:center;transition:background .4s,box-shadow .4s}
-nav.solid{background:rgba(245,240,251,.92);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(80,70,150,.12)}
-nav .logo{font-family:Georgia,serif;font-weight:700;font-size:1rem;letter-spacing:3px;text-transform:uppercase;color:#fff;text-decoration:none;text-shadow:0 2px 10px rgba(60,40,120,.4);transition:color .4s}
-nav.solid .logo{color:var(--ink);text-shadow:none}
-nav .links{display:flex;gap:24px;align-items:center}
-nav .links a{color:rgba(255,255,255,.92);text-decoration:none;font-size:.76rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;text-shadow:0 1px 8px rgba(60,40,120,.35);transition:color .3s}
-nav.solid .links a{color:var(--muted);text-shadow:none}
-nav .links a:hover{color:var(--gold)}
-@media(max-width:860px){nav .links{display:none}}
-
-/* ═════════ HERO ═════════ */
-.hero{position:relative;line-height:0;background:linear-gradient(180deg,#8f7fd6,#5b8fd6)}
-.hero .heroimg{width:100%;height:100vh;object-fit:cover;display:block}
-.hero-cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.5;padding:0 20px;transform:translateY(-14%);
-  background:radial-gradient(ellipse 62% 46% at 50% 40%,rgba(35,25,80,.38),transparent 72%)}
-.title{font-family:Georgia,serif;font-weight:700;color:#fff;font-size:clamp(2.6rem,8vw,5rem);letter-spacing:5px;text-transform:uppercase;line-height:1.05;
-  text-shadow:0 3px 0 rgba(140,110,200,.45),0 8px 30px rgba(90,60,140,.45)}
-.subtitle{margin-top:16px;color:#fff;font-size:clamp(.78rem,1.7vw,.95rem);letter-spacing:3px;text-transform:uppercase;font-weight:600;text-shadow:0 2px 12px rgba(90,60,140,.5)}
-.herodesc{margin-top:18px;color:rgba(255,255,255,.95);font-size:clamp(.9rem,1.9vw,1.05rem);max-width:560px;line-height:1.7;text-shadow:0 2px 12px rgba(90,60,140,.55)}
-.hero-cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.hbtn{display:inline-block;background:var(--white);color:var(--ink);text-decoration:none;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;padding:13px 26px;border-radius:4px;box-shadow:0 8px 26px rgba(80,60,150,.3);transition:transform .25s,box-shadow .25s}
-.hbtn:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(80,60,150,.4)}
-.hbtn.ghosty{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.8);backdrop-filter:blur(4px)}
-
-/* svg animations */
-.drift1{animation:drift1 14s ease-in-out infinite alternate}
-@keyframes drift1{from{transform:translate(0,0)}to{transform:translate(26px,-14px)}}
-.drift2{animation:drift1 18s ease-in-out infinite alternate-reverse}
-.drift3{animation:drift1 22s ease-in-out infinite alternate}
-.bob{animation:bob 7s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.cloudmove{animation:cloudmove 40s ease-in-out infinite alternate}
-@keyframes cloudmove{from{transform:translateX(0)}to{transform:translateX(-50px)}}
-.shine{animation:shine 5s ease-in-out infinite}
-@keyframes shine{0%,100%{opacity:.35}50%{opacity:.8}}
-.spin{animation:spin 9s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* ═════════ SECTION FRAMEWORK ═════════ */
-.kicker{color:var(--coral);font-size:.7rem;letter-spacing:4px;text-transform:uppercase;font-weight:700;margin-bottom:10px;text-align:center}
-h2{font-family:Georgia,serif;font-size:clamp(1.5rem,3.8vw,2.1rem);font-weight:700;letter-spacing:2px;text-transform:uppercase;text-align:center;color:var(--ink)}
-.lead{color:var(--muted);max-width:600px;margin:14px auto 44px;text-align:center;font-size:.96rem}
-.flourish{text-align:center;color:var(--soft);letter-spacing:8px;margin-bottom:8px;font-size:.8rem}
-
-.card{background:var(--white);border:1px solid #e5def4;border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(90,80,160,.10);transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-5px);box-shadow:0 18px 44px rgba(90,80,160,.18)}
-
-/* ═════════ ABOUT ═════════ */
-.about-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:start}
-@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
-.about-grid p{color:var(--muted);margin-bottom:16px;font-size:.98rem}
-.about-grid p b{color:var(--ink)}
-.em{color:var(--coral);font-weight:700}
-.fieldcard h3{font-family:Georgia,serif;font-size:.9rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--peri);margin-bottom:14px}
-.field{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed #e5def4;font-size:.93rem;color:var(--ink)}
-.field:last-child{border-bottom:none}
-.field .fdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
-
-.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 20px;border:3px solid var(--rose);box-shadow:0 8px 24px rgba(90,80,160,.25)}
-.askline{background:var(--paper2);border-radius:12px;padding:12px 18px;font-size:.92rem}
-.locline{text-align:center;font-size:.82rem;color:var(--soft);letter-spacing:1px}
-
-/* ═════════ EXPLORING CARDS ═════════ */
-.exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-.expcard .eicon{font-size:1.6rem;margin-bottom:10px}
-.expcard h3{font-family:Georgia,serif;font-size:1rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
-.expcard .elabel{font-size:.66rem;letter-spacing:2px;text-transform:uppercase;color:var(--soft);font-weight:700;margin-bottom:12px}
-.expcard ul{list-style:none}
-.expcard li{font-size:.88rem;color:var(--muted);padding:5px 0 5px 22px;position:relative}
-.expcard li::before{content:"✦";position:absolute;left:0;font-size:.7em;top:.7em}
-.expcard.c1 li::before{color:var(--coral)}.expcard.c2 li::before{color:var(--gold)}
-.expcard.c3 li::before{color:var(--peri)}.expcard.c4 li::before{color:var(--rose)}
-.expcard.c5 li::before{color:#5cbf9a}
-.expcard{border-top:4px solid transparent}
-.expcard.c1{border-top-color:var(--coral)}.expcard.c2{border-top-color:var(--gold)}
-.expcard.c3{border-top-color:var(--peri)}.expcard.c4{border-top-color:var(--rose)}
-.expcard.c5{border-top-color:#5cbf9a}
-
-/* ═════════ PROJECT ═════════ */
-.proj .phead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-.proj h3{font-family:Georgia,serif;font-size:1.3rem;letter-spacing:1.5px;text-transform:uppercase}
-.pstatus{font-size:.64rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#1e8a5e;border:1.5px solid #9adbbe;border-radius:99px;padding:5px 14px;background:#eafaf2}
-.pstatus::before{content:"● ";animation:blinkst 1.8s infinite}
-@keyframes blinkst{0%,100%{opacity:1}50%{opacity:.3}}
-.proj>p{color:var(--muted);margin-bottom:22px;max-width:640px}
-.pcols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-@media(max-width:600px){.pcols{grid-template-columns:1fr}}
-.pcols h4{font-size:.66rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--peri);margin-bottom:12px;font-weight:700}
-.pcols ul{list-style:none}
-.pcols li{font-size:.9rem;color:var(--muted);padding:5px 0 5px 24px;position:relative}
-.pcols li::before{content:"✦";position:absolute;left:0;color:var(--rose);font-size:.7em;top:.7em}
-.pcols .arts li::before{content:"◇";color:var(--gold)}
-.ptech{margin-top:22px;font-family:'Courier New',monospace;font-weight:700;font-size:.76rem;color:var(--peri);background:var(--paper2);border-radius:10px;padding:9px 16px;display:inline-block}
-
-/* ═════════ NOTEBOOK ═════════ */
-.nb-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:700px){.nb-grid{grid-template-columns:1fr}}
-.nbcard h3{font-family:Georgia,serif;font-size:1rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
-.nbcard .nsub{font-size:.66rem;letter-spacing:2px;text-transform:uppercase;color:var(--soft);font-weight:700;margin-bottom:12px}
-.nbcard ul{list-style:none;margin-bottom:14px}
-.nbcard li{font-size:.9rem;color:var(--muted);padding:6px 0 6px 24px;position:relative;border-bottom:1px dashed #efe9fa}
-.nbcard li:last-child{border-bottom:none}
-.nbcard li::before{content:"✎";position:absolute;left:0;color:var(--peri);font-size:.85em}
-.nbnote{font-size:.8rem;color:var(--soft);font-style:italic}
-.nbentry{margin-top:22px;text-align:center}
-
-/* ═════════ OMSCS ═════════ */
-.omscs-meta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:30px}
-.mchip{background:var(--white);border:1px solid #e5def4;border-radius:99px;padding:8px 20px;font-size:.78rem;font-weight:700;color:var(--ink);box-shadow:0 6px 18px rgba(90,80,160,.1)}
-.mchip span{color:var(--coral)}
-.courses{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:700px){.courses{grid-template-columns:1fr}}
-.course{display:flex;align-items:center;gap:16px;padding:18px 22px}
-.course .cnum{font-family:'Courier New',monospace;font-weight:700;font-size:.7rem;color:#fff;background:linear-gradient(135deg,var(--peri),var(--rose));border-radius:8px;padding:6px 10px;flex-shrink:0}
-.course b{font-size:.92rem}
-.course small{display:block;font-size:.72rem;color:var(--soft);margin-top:2px}
-.course .term{color:var(--coral);font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.course:not(.future){border-color:var(--gold);background:linear-gradient(180deg,#fffaf0,#fff)}
-.course.future{filter:grayscale(1);opacity:.55}
-.course.future .cnum{background:#a7a3bd}
-.course.future b{color:#7c7891}
-.course.future:hover{filter:grayscale(.5);opacity:.8}
-.omscs-note{text-align:center;margin-top:22px;font-size:.8rem;color:var(--soft);font-style:italic}
-
-/* ═════════ READING ═════════ */
-.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
-.book .spine{width:44px;height:60px;border-radius:4px 8px 8px 4px;margin-bottom:14px;position:relative;box-shadow:3px 4px 10px rgba(90,80,160,.25)}
-.book .spine::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:3px;background:rgba(255,255,255,.4)}
-.book.b1 .spine{background:linear-gradient(135deg,#5a53a8,#8f88e2)}
-.book.b2 .spine{background:linear-gradient(135deg,#e8734f,#ffb964)}
-.book.b3 .spine{background:linear-gradient(135deg,#2f8f6d,#7fd4b5)}
-.book h3{font-size:.95rem;margin-bottom:2px}
-.book .bauthor{font-size:.72rem;color:var(--soft);margin-bottom:12px;letter-spacing:.5px}
-.rprog{height:8px;border-radius:99px;background:var(--paper2);overflow:hidden;margin-bottom:8px}
-.rfill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--coral),var(--gold))}
-.rlabel{font-size:.7rem;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
-.book p{font-size:.84rem;color:var(--muted)}
-
-/* ═════════ PERSONAL (sunset band) ═════════ */
-.personal{padding:0;position:relative;line-height:0}
-.personal svg{width:100%;height:auto;display:block;min-height:400px}
-.personal .mcap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.6;padding:0 22px}
-.personal .mlabel{color:#fff;font-size:.68rem;letter-spacing:6px;text-transform:uppercase;font-weight:700;margin-bottom:18px;text-shadow:0 2px 10px rgba(90,60,140,.5)}
-.personal blockquote{font-family:Georgia,serif;color:#fff;font-size:clamp(1.05rem,2.5vw,1.45rem);max-width:620px;font-weight:600;text-shadow:0 2px 16px rgba(90,60,140,.55)}
-
-/* ═════════ FOOTER ═════════ */
-.bigfoot{background:var(--paper2);padding:50px 24px 40px}
-.footgrid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
-.fcell{background:var(--white);border:1px solid #e5def4;border-radius:14px;padding:20px 22px;box-shadow:0 6px 20px rgba(90,80,160,.08)}
-.fcell .flabel{font-size:.64rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--soft);margin-bottom:6px}
-.fcell b{font-size:.92rem;color:var(--ink)}
-.fcell .flabel::before{margin-right:6px}
-.fcell.f1 .flabel::before{content:""}
-.fcell.f2 .flabel::before{content:""}
-.fcell.f3 .flabel::before{content:""}
-.footline{max-width:900px;margin:30px auto 0;text-align:center;font-size:.74rem;color:var(--soft);letter-spacing:1px;border-top:1px solid #ded6f0;padding-top:24px}
-.footline a{color:var(--peri);text-decoration:none;font-weight:700}
-.footline a:hover{color:var(--coral)}
-
-/* ═════════ PERSONAL NOTE (image band) ═════════ */
-.pband{position:relative;line-height:0;background:linear-gradient(180deg,#6f61b8,#f0a9c8)}
-.pbandimg{width:100%;height:auto;display:block}
-.pband-cap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 8%;line-height:1.65}
-.pband-cap .plabel{color:#fff;font-size:.68rem;letter-spacing:5px;text-transform:uppercase;font-weight:700;margin-bottom:16px;text-shadow:0 2px 10px rgba(60,40,120,.6)}
-.pband-cap blockquote{font-family:Georgia,serif;color:#fff;font-size:clamp(1rem,2.2vw,1.4rem);max-width:520px;font-weight:600;text-shadow:0 2px 16px rgba(60,40,120,.65)}
-@media(max-width:700px){.pband-cap{align-items:center;text-align:center;padding:0 24px}}
-
-/* ═════════ ROLLING REVEAL ═════════ */
-.reveal{opacity:0;transform:translateY(60px) rotate(3deg) scale(.96);transform-origin:left bottom;
-  transition:opacity .9s ease,transform .9s cubic-bezier(.2,1.2,.35,1)}
-.reveal.roll-r{transform:translateY(60px) rotate(-3deg) scale(.96);transform-origin:right bottom}
-.reveal.show{opacity:1;transform:none}
+/* Colours from the living room photo: magenta and red cushions, white wall, yellow cushion, green sofa, navy blanket, pink curtain */
+:root{--rose:#C81E63;--jam:#C9231F;--vanilla:#F4F0EA;--orange:#F2BF3F;--olive:#3BA56B;--ink:#000000;--paper:#FFFFFF;--pink:#EDB3AC}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color-scheme:light;background:#FFFFFF;color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,68px)}h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:25px}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.btn{font:600 16px/1 "Hanken Grotesk",system-ui,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--ink);color:var(--vanilla);cursor:pointer;touch-action:manipulation}
+.btn:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<style>
+.ribbon{height:18px;background:linear-gradient(90deg,var(--rose) 0 22%,var(--orange) 0 38%,var(--olive) 0 63%,var(--pink) 0 74%,var(--jam) 0 90%,#000 0)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;position:relative;z-index:2}
+.top a{text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.top a:hover{text-decoration:underline;text-underline-offset:4px}
+.top .me{font:24px/1 "Lilita One","Arial Black",sans-serif}
+.top nav{display:flex;gap:22px}
+</style>
+<div class="ribbon"></div>
+<header class="wrap top">
+  <a class="me" href="#home">Ayushi Sahu</a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
 
-<nav id="nav">
-  <a class="logo" href="#top">Ayushi Sahu</a>
-  <div class="links">
-    <a href="#about">About</a><a href="#stack">Tech Stack</a><a href="#project">Side Quests</a>
-    <a href="#notebook">Under the Stack</a><a href="#omscs">OMSCS</a>
-  </div>
-</nav>
-
-<!-- ═══════════════ HERO ═══════════════ -->
-<div class="hero" id="top">
-<img class="heroimg" src="hero.jpg" alt="A sailor on a red sailboat looking through a telescope toward the Georgia Tech tower on a rocky coast">
-
-<div class="hero-cap">
-  <div class="title">Ayushi Sahu</div>
-  <div class="subtitle">Applied AI &nbsp;|&nbsp; OMSCS @ Georgia Tech</div>
-  <p class="herodesc">Building AI systems and exploring the operating systems, distributed systems, and infrastructure that power them.<br>This website is a collection of projects, notes, and experiments.</p>
-  <div class="hero-cta">
-    <a class="hbtn ghosty" href="https://ayushisahu2.substack.com/" target="_blank">Substack</a>
-    <a class="hbtn ghosty" href="https://github.com/ayushisahu222" target="_blank" rel="noopener">GitHub</a>
-    <a class="hbtn ghosty" href="https://www.linkedin.com/in/ayushi-sahu-ai/" target="_blank" rel="noopener">LinkedIn</a>
-  </div>
-</div>
-</div>
-
-<!-- ═══════════════ ABOUT ═══════════════ -->
-<section id="about"><div class="wrap">
-  <div class="flourish reveal">✦ ✦ ✦</div>
-  <p class="kicker reveal">About Me</p>
-  <h2 class="reveal">Character Profile</h2>
-  <p class="lead reveal">I enjoy understanding how complex systems are built.</p>
-  <div class="about-grid" style="grid-template-columns:1fr;max-width:860px;margin:0 auto">
-    <div class="card reveal">
-      <img class="avatar" src="avatar.jpg" alt="Ayushi Sahu" onerror="this.style.display='none'">
-      <p>I'm an <b>AI Engineer with nearly 4 years of experience</b> building production GenAI and agentic systems on Google Cloud. I work on <b>multi-agent workflows, RAG pipelines, and AI applications</b> used by enterprise teams at scale.</p>
-      <p>Over the years, I've learned that building AI systems is rarely just about the model. The difficult problems appear when prototypes meet reality: <b>reliability, scalability, latency, infrastructure</b>, and designing systems that work for the people using them.</p>
-      <p>I enjoy working close to users and understanding the problems behind the technology. Most of the systems I've built have been shaped by conversations with the teams using them. I've also trained <b>200+ engineers</b> on building agentic AI systems and helped teams move AI ideas from experiments into production.</p>
-      <p>Working at the application layer made me curious about everything underneath: how systems execute, scale, and manage resources. I'm now exploring those foundations through <b>operating systems, distributed systems, performance engineering, and AI infrastructure</b>.</p>
-      <div class="askline" style="margin-bottom:0"><b>Ask me about:</b>
-        <ul style="list-style:none;margin-top:8px">
-          <li style="padding:3px 0 3px 20px;position:relative"><span style="position:absolute;left:0;color:var(--rose);font-size:.75em;top:.5em">✦</span>Building AI systems that survive beyond the demo stage</li>
-          <li style="padding:3px 0 3px 20px;position:relative"><span style="position:absolute;left:0;color:var(--rose);font-size:.75em;top:.5em">✦</span>Designing multi-agent systems and RAG pipelines for production environments</li>
-          <li style="padding:3px 0 3px 20px;position:relative"><span style="position:absolute;left:0;color:var(--rose);font-size:.75em;top:.5em">✦</span>Moving from AI applications into the systems behind them: infrastructure, performance, and scalability</li>
-        </ul>
+<main>
+<style>
+.hero{position:relative;z-index:1;padding:clamp(20px,3vw,40px) 0 clamp(56px,7vw,100px)}
+.big{display:grid;--f:clamp(150px,20vw,250px);grid-template-columns:auto var(--f) minmax(0,1fr) var(--f);gap:clamp(14px,2.4vw,30px) clamp(12px,1.8vw,30px);align-items:center}
+.big h1{display:contents}
+.big h1>span:not(.sr){font-size:min(13vw,168px);line-height:.95;white-space:nowrap}
+.l1,.l3{grid-column:2/4}.l2{grid-column:3/5;justify-self:end;margin-right:.2em}
+.l1{grid-row:1}.l2{grid-row:2}.l3{grid-row:3}
+.hero .folders{display:contents}
+.hero li:nth-child(1){grid-area:1/4}.hero li:nth-child(2){grid-area:2/2}.hero li:nth-child(3){grid-area:3/4}
+.hero p{line-height:1;max-width:none;white-space:nowrap}
+.hero .side{grid-area:1/1/4/2;writing-mode:vertical-rl;transform:rotate(180deg);align-self:center;margin:0}
+.hero .under{grid-area:4/2/5/5;margin:.7em 0 0}
+.folders{list-style:none;margin:clamp(58px,7.4vw,100px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,250px));gap:clamp(20px,4vw,52px);position:relative;z-index:1}
+.folder{display:block;position:relative;aspect-ratio:500/375;container-type:inline-size;color:var(--ink);text-decoration:none;border-radius:28px;-webkit-tap-highlight-color:transparent}
+.folder>*,.folder::before{position:absolute}
+.folder::before{content:"";inset:50% 5% 1%;border-radius:28px;box-shadow:0 16px 34px #00000059}
+.folder .shape{inset:0;width:100%;height:100%;overflow:visible}
+.pic{left:10%;width:80%;height:72%;top:0;border-radius:5cqw;overflow:hidden;background:var(--paper);transform:translateY(var(--y)) rotate(var(--r));transition:transform .45s cubic-bezier(.2,1.35,.4,1);box-shadow:0 -1px 6px #00000038}
+.pic svg{display:block;width:100%;height:100%}
+.pic span{position:absolute;left:4%;top:4%;padding:0 .5em;border-radius:.5em;background:#ffffffe6;color:var(--ink);font-weight:600;font-size:max(13px,3.5cqw);line-height:1.4;transition:opacity .3s}
+.pic span{opacity:0}.folder:hover .pic span,.folder.open .pic span{opacity:1}
+.p3{--y:2%;--r:-4deg}.p2{--y:16%;--r:1.5deg}.p1{--y:31%;--r:4deg}
+.folder:hover .p3,.folder.open .p3{--y:-29%;--r:-7deg}
+.folder:hover .p2,.folder.open .p2{--y:-9%;--r:-1deg}
+.folder:hover .p1,.folder.open .p1{--y:16%;--r:5deg}
+.glass{inset:0;-webkit-backdrop-filter:blur(3.4cqw) saturate(1.25);backdrop-filter:blur(3.4cqw) saturate(1.25);background:linear-gradient(transparent 30%,var(--g1) 30%,var(--g2) 62%,var(--g3) 88%)}
+.name{left:7%;bottom:7%;max-width:88%;font:400 max(16px,8.9cqw)/1 "Lilita One","Arial Black",sans-serif}
+.name small{display:block;margin-top:.5em;font:400 max(13px,3.7cqw)/1.2 "Hanken Grotesk",system-ui,sans-serif}
+@media(max-width:700px){.pic span,.name small{display:none}}
+@media(min-width:701px){.name{white-space:nowrap;font-size:max(13px,8.9cqw)}.name small{font-size:max(13px,5.2cqw)}}
+@media(max-width:700px){
+ .big{--f:26vw;gap:24px 2.4vw;padding-top:14px}
+ .big h1>span:not(.sr){font-size:9.8vw}
+ .hero .side,.hero .under{font-size:4.5vw}
+ .big .name{font-size:max(13px,3.7vw);left:8%;max-width:86%}
+}
+</style>
+<div id="home">
+  <section class="hero">
+    <div class="wrap">
+      <div class="big">
+        <h1><span class="sr">I keep my best stuff in folders</span><span class="l1" aria-hidden="true">I keep my </span><span class="l2" aria-hidden="true">best stuff </span><span class="l3" aria-hidden="true">in folders</span></h1>
+        <ul class="folders" data-folders="all"></ul>
+      <p class="side">Things I build, things I write</p><p class="under">and things nobody asked for</p>
       </div>
     </div>
-  </div>
-</div></section>
+  </section>
 
-<!-- ═══════════════ TECH STACK ═══════════════ -->
-<section id="stack"><div class="wrap">
-  <div class="flourish reveal">✦ ✦ ✦</div>
-  <p class="kicker reveal">Tech Stack</p>
-  <h2 class="reveal">Loadout</h2>
-  <p class="lead reveal">The tools behind the systems I build and deploy.</p>
-  <div class="exp-grid">
-    <div class="card expcard c1 reveal">
-      <h3>Languages &amp; Backend</h3>
-      <ul><li>Python</li><li>C / C++</li><li>FastAPI / Flask</li><li>REST API design</li></ul>
-    </div>
-    <div class="card expcard c2 reveal">
-      <h3>GenAI &amp; Agents</h3>
-      <ul><li>LangChain / LangGraph</li><li>Google ADK</li><li>RAG &amp; Vector DBs</li><li>MCP &amp; A2A</li><li>Multi-agent orchestration</li><li>LLMOps &amp; inference optimization</li><li>Model serving — Vertex AI, Agent Engine</li><li>Fine-tuning (SFT / RLHF)</li></ul>
-    </div>
-    <div class="card expcard c3 reveal">
-      <h3>Cloud &amp; Data</h3>
-      <ul><li>GCP — Vertex AI, Cloud Run</li><li>Docker &amp; Kubernetes</li><li>CI/CD pipelines</li><li>PostgreSQL / BigQuery</li><li>ChromaDB</li></ul>
-    </div>
-  </div>
-</div></section>
-
-<!-- ═══════════════ LAB NOTEBOOK ═══════════════ -->
-<section id="notebook"><div class="wrap">
-  <div class="flourish reveal">✦ ✦ ✦</div>
-  <p class="kicker reveal">Technical Notes</p>
-  <h2 class="reveal">Dev Log</h2>
-  <p class="lead reveal">A chronological collection of technical notes — what I learned, concepts explored, diagrams, code snippets, and references.</p>
-  <div style="max-width:560px;margin:0 auto">
-    <div class="card nbcard reveal">
-      <h3>What I Write About</h3>
-      <div class="nsub">Topics include</div>
-      <ul>
-        <li>Computing systems — operating systems, infrastructure, and the layers below</li>
-        <li>Build logs from whatever is currently on my bench</li>
-      </ul>
-      <p class="nbnote">New entries land on Substack as I learn.</p>
-    </div>
-  </div>
-  <div class="nbentry reveal">
-    <a class="hbtn" style="background:var(--white);box-shadow:0 6px 20px rgba(90,80,160,.15)" href="https://ayushisahu2.substack.com/" target="_blank" rel="noopener">Read notes on Substack →</a>
-  </div>
-</div></section>
-
-<!-- ═══════════════ OMSCS ═══════════════ -->
-<section id="omscs"><div class="wrap">
-  <div class="flourish reveal">✦ ✦ ✦</div>
-  <p class="kicker reveal">Georgia Tech OMSCS</p>
-  <h2 class="reveal">Skill Tree</h2>
-  <div class="omscs-meta reveal" style="margin-top:30px">
-    <span class="mchip">Specialization: <span>Computing Systems</span></span>
-    <span class="mchip">Starting: <span>August 2026</span></span>
-  </div>
-  <div class="courses" style="grid-template-columns:1fr;max-width:520px;margin:0 auto">
-    <div class="card course reveal"><span class="cnum">CS 6200</span><div><b>Graduate Introduction to Operating Systems</b><small class="term">Fall 2026</small></div></div>
-  </div>
-</div></section>
-
-<!-- ═══════════════ PERSONAL NOTE ═══════════════ -->
-<div class="pband" id="personal">
-  <img class="pbandimg" src="footer.jpg" alt="A sunset cove with waves, an anchor, and a signboard on the rocks">
-  <div class="pband-cap">
-    <div class="plabel">A Personal Note</div>
-    <blockquote>I found my way into AI unexpectedly, and that journey shaped how I see the field today. Building AI applications in the real world sparked a curiosity that went beyond models and algorithms. I became fascinated by the systems behind AI: the infrastructure, architecture, and engineering challenges that enable these technologies to scale. This curiosity continues to drive my exploration of computing systems and AI infrastructure.
-</blockquote>
-  </div>
+  <style>
+  .index h2{margin-bottom:clamp(20px,3vw,36px)}
+  .group+.group{margin-top:clamp(36px,4.5vw,60px)}
+  .group>h3{display:inline-block;background:var(--c);color:var(--t);font-size:clamp(17px,1.7vw,22px);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 100%,0 100%)}
+  .group .post{border-top:4px solid var(--c)}
+  .group>h3 a{text-decoration:none;display:block;padding:10px 34px 9px 16px}
+  .about{padding:clamp(72px,9vw,140px) 0 clamp(56px,7vw,100px)}
+  .about h2{font-size:clamp(20px,2vw,26px);margin-bottom:20px}
+  .about p{font:400 clamp(33px,5.4vw,76px)/1.08 "Lilita One","Arial Black",sans-serif;letter-spacing:-.01em;max-width:none;text-wrap:balance}
+  mark{color:inherit;background:linear-gradient(var(--m),var(--m)) 0 92%/100% .22em no-repeat}
+  </style>
+  <section class="index"><div class="wrap"><h2>Most recent</h2><div id="all"></div></div></section>
+  <section class="about" id="about"><div class="wrap">
+    <div class="who"><h2>Who is behind all this?</h2><img src="ayushi-paris.jpg" width="1100" height="1149" alt="Ayushi smiling in a car with her arm around Paris, her curly brown poodle, whose tongue is out" loading="lazy"></div>
+    <p>I’m Ayushi. I work in <mark style="--m:var(--orange)">applied AI</mark> by day, wire up <mark style="--m:#7fd0a3">tiny hardware gadgets</mark> by night, and document the chaos at <mark style="--m:#f08db4">Lipgloss &amp; Linux</mark>. Mostly, I’m here for the joy and whimsy.</p>
+  </div></section>
 </div>
 
-<!-- ═══════════════ FOOTER ═══════════════ -->
-<div class="bigfoot">
-  <div class="footline">
-    <a href="mailto:ayushiissahu@gmail.com">Email</a> ·
-    <a href="https://github.com/ayushisahu222" target="_blank" rel="noopener">GitHub</a> ·
-    <a href="https://www.linkedin.com/in/ayushi-sahu-ai/" target="_blank" rel="noopener">LinkedIn</a> ·
-    <a href="https://ayushisahu2.substack.com/" target="_blank" rel="noopener">Substack</a>
-  </div>
-  <p style="text-align:center;font-size:.65rem;color:var(--soft);letter-spacing:1px;margin-top:12px;opacity:.8">
-    Vibe Coded using Claude Fable 5 &nbsp;|&nbsp; Image Generated using Gemini &nbsp;|&nbsp; Design Idea inspired from Pinterest
-  </p>
-</div>
+<style>
+.view{padding-top:12px}
+.view .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-underline-offset:4px}
+.tab{position:relative;display:inline-block;max-width:calc(100% - 66px);margin-top:14px;padding:26px 24px 10px 0;background:var(--c)}
+.tab::before{content:"";position:absolute;inset:0 100% 0 auto;width:100vw;background:var(--c)}
+.tab::after{content:"";position:absolute;top:0;left:calc(100% - 4px);width:70px;height:100%;background:var(--c);border-top-right-radius:26px;transform:skewX(24deg);transform-origin:bottom;z-index:-1}
+.tab h2{position:relative;outline:0}
+.view{position:relative;z-index:0}
+@media(max-width:480px){.tab{padding-right:12px}.tab h2{font-size:27px!important}}
+@media(min-width:701px){.tab{max-width:calc(100% - 130px)}.tab::after{width:120px}}
+.tab h2{color:var(--t,inherit);font-size:clamp(27px,6vw,76px)}
+.panel{border-top:6px solid var(--c);padding:28px 0 clamp(56px,6vw,88px)}
+.lead{font-size:19px;margin-bottom:34px}
+.more{padding:48px 0 60px}
+.more ul{grid-template-columns:repeat(2,minmax(0,220px));margin-top:64px;gap:28px}
+.more li{width:auto!important;margin:0!important}
+@media(max-width:700px){.more ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+.gos{display:flex;gap:10px}
+.lead a{font-weight:600;text-underline-offset:4px}
+.post a.go{text-decoration:none;display:grid;place-items:center;width:46px;height:46px;margin-top:14px;border:2px solid #000;border-radius:50%;transition:background .15s,color .15s}
+.post a.go svg{width:23px;height:23px;aspect-ratio:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.post a.go:active{background:var(--c);color:var(--t,#000)}
+@media(hover:hover){.post a.go:hover{background:var(--c);color:var(--t,#000)}}
+</style>
+<section class="view" id="side-quests" style="--c:var(--olive)" hidden>
+  <div class="wrap"><a class="back" href="#home">Back to all folders</a><br><div class="tab"><h2 tabindex="-1">Side Quests</h2></div></div>
+  <div class="panel"><div class="wrap">
+    <p class="lead">Projects I build for fun. <a href="https://github.com/ayushisahu222?tab=repositories" target="_blank" rel="noopener">See them all on GitHub</a></p>
+    <div id="quests"></div>
+  </div></div>
+</section>
 
+<style>
+.post{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 18px;align-items:start;align-content:start;padding:26px 0;border-top:2px solid #000}
+.post svg{display:block;width:100%;aspect-ratio:3/2}
+.post h3{font-size:25px;line-height:1.08}.post p{margin-top:8px}
+.post .end{grid-column:2;display:grid;justify-items:start}
+@media(min-width:701px){.post{grid-template-columns:150px minmax(0,1fr);gap:4px 26px}.post h3{font-size:32px}.post p,.post .end{font-size:19px}}
+</style>
+<section class="view" id="do-you-read" style="--c:var(--orange)" hidden>
+  <div class="wrap"><a class="back" href="#home">Back to all folders</a><br><div class="tab"><h2 tabindex="-1">Do you read?</h2></div></div>
+  <div class="panel"><div class="wrap">
+    <p class="lead">Because I write, at Lipgloss &amp; Linux. <a href="https://substack.com/@lipglossandlinux" target="_blank" rel="noopener">Follow me on Substack</a></p>
+    <div id="articles"></div>
+  </div></div>
+</section>
+
+<style>
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;margin-top:20px}
+</style>
+<section class="view" id="pointless-but-fun" style="--c:var(--rose);--t:var(--paper)" hidden>
+  <div class="wrap"><a class="back" href="#home">Back to all folders</a><br><div class="tab"><h2 tabindex="-1">Pointless but Fun</h2></div></div>
+  <div class="panel"><div class="wrap">
+    <p class="lead">Hardware projects I build with Arduino and ESP32 boards. <a href="https://www.instagram.com/lipglossandlinux/" target="_blank" rel="noopener">Follow along on Instagram</a></p>
+    <div id="posts"></div>
+  </div></div>
+</section>
+
+<section class="more" id="more" hidden><div class="wrap"><h2>Open another folder</h2><ul class="folders" data-folders="other"></ul></div></section>
+</main>
+
+<style>
+.bye{font-size:min(17vw,230px);line-height:.95;letter-spacing:-.02em}
+.write{max-width:none;margin-top:clamp(18px,2.5vw,32px);font:400 clamp(18px,6.3vw,60px)/1.15 "Lilita One","Arial Black",sans-serif;overflow-wrap:anywhere}
+.write a{text-decoration-thickness:3px;text-decoration-color:var(--rose);text-underline-offset:.16em}
+.foot{padding:clamp(48px,6vw,84px) 0 36px;border-top:2px solid #000;position:relative;overflow:hidden}
+.mail{font-size:clamp(20px,2.4vw,28px);font-weight:600;overflow-wrap:anywhere;text-underline-offset:5px}
+.foot .end{margin-top:56px;font-size:15px}
+</style>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2 class="bye">Say hello</h2>
+    <div class="reach"><p class="write"><a href="mailto:ayushisahu222@gmail.com">ayushisahu222@gmail.com</a></p>
+    <div class="row"><a class="mail" href="https://www.instagram.com/lipglossandlinux/" target="_blank" rel="noopener">Instagram</a><a class="mail" href="https://substack.com/@lipglossandlinux" target="_blank" rel="noopener">Substack</a><a class="mail" href="https://github.com/ayushisahu222" target="_blank" rel="noopener">GitHub</a></div></div>
+    <p class="end"><button class="napper" id="nap" type="button">Ask him to sleep</button></p>
+  </div>
+</footer>
+<div class="ribbon"></div>
+
+<style>
+.bye{margin-bottom:.22em}
+/* Chunky 3D lettering: white face, black outline, slanted block shadow */
+.big h1>span:not(.sr),.bye,.tab h2{color:#fff;text-transform:uppercase;letter-spacing:.012em;word-spacing:.12em;-webkit-text-stroke:.05em #000;paint-order:stroke fill;font-weight:400}
+.big h1>span,.bye{text-shadow:0.0050em 0.0050em 0 #000,0.0100em 0.0100em 0 #000,0.0150em 0.0150em 0 #000,0.0200em 0.0200em 0 #000,0.0250em 0.0250em 0 #000,0.0300em 0.0300em 0 #000,0.0350em 0.0350em 0 #000,0.0400em 0.0400em 0 #000,0.0450em 0.0450em 0 #000,0.0500em 0.0500em 0 #000,0.0550em 0.0550em 0 #000,0.0600em 0.0600em 0 #000,0.0650em 0.0650em 0 #000,0.0700em 0.0700em 0 #000,0.0750em 0.0750em 0 #000,0.0800em 0.0800em 0 #000,0.0850em 0.0850em 0 #000,0.0900em 0.0900em 0 #000,0.0950em 0.0950em 0 #000,0.1000em 0.1000em 0 #000,0.1050em 0.1050em 0 #000,0.1100em 0.1100em 0 #000,0.1150em 0.1150em 0 #000,0.1200em 0.1200em 0 #000,0.1250em 0.1250em 0 #000,0.1300em 0.1300em 0 #000,0.1350em 0.1350em 0 #000,0.1400em 0.1400em 0 #000,0.1450em 0.1450em 0 #000,0.1500em 0.1500em 0 #000,0.1550em 0.1550em 0 #000,0.1600em 0.1600em 0 #000,0.1650em 0.1650em 0 #000,0.1700em 0.1700em 0 #000,0.1750em 0.1750em 0 #000,0.1800em 0.1800em 0 #000,0.1850em 0.1850em 0 #000,0.1900em 0.1900em 0 #000,0.1950em 0.1950em 0 #000,0.2000em 0.2000em 0 #000}
+.tab h2{text-shadow:0.0086em 0.0086em 0 #000,0.0171em 0.0171em 0 #000,0.0257em 0.0257em 0 #000,0.0343em 0.0343em 0 #000,0.0429em 0.0429em 0 #000,0.0514em 0.0514em 0 #000,0.0600em 0.0600em 0 #000,0.0686em 0.0686em 0 #000,0.0771em 0.0771em 0 #000,0.0857em 0.0857em 0 #000,0.0943em 0.0943em 0 #000,0.1029em 0.1029em 0 #000,0.1114em 0.1114em 0 #000,0.1200em 0.1200em 0 #000}
+.ig{font:400 26px/1 "Font Awesome 6 Brands"}
+.ch{display:inline-block;transform:translateY(var(--dy)) rotate(var(--a))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.big .folder{z-index:2}
+.big{position:relative}
+.side,.under{font:400 17px/1 "Lilita One","Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.03em}
+</style>
+<style>
+@media(min-width:701px) and (max-width:999px){.wrap{padding-inline:7vw}.big h1>span:not(.sr){font-size:10.3vw}.hero .side,.hero .under{font-size:2.9vw}}
+/* Large screens: use the whole width, side by side */
+@media(min-width:1000px){
+ .wrap{max-width:2200px;padding-inline:7vw}
+ .top{min-height:64px}
+ .hero{padding:clamp(20px,2.4vw,44px) 0 clamp(40px,4vw,72px)}
+ .big{--e:clamp(96px,min(10.2vw,20vh),250px);--f:calc(var(--e)*1.7);gap:calc(var(--e)*.12) 1.7vw}
+ .big h1>span:not(.sr){font-size:var(--e)}
+ .hero{padding-top:clamp(34px,3.6vw,64px)}
+ .hero li:nth-child(1),.hero li:nth-child(3){margin-right:2.5vw}.hero li:nth-child(2){margin-left:2.5vw}
+ .hero li:nth-child(n){width:var(--f)}.hero li:nth-child(1),.hero li:nth-child(3){justify-self:end}
+ .hero .side,.hero .under{font-size:calc(var(--e)*.215)}
+ .index h2{font-size:clamp(28px,2.4vw,46px);margin-bottom:18px}
+ #all{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,3vw,64px)}
+ .group+.group{margin-top:0}
+ .group>h3{font-size:clamp(18px,1.4vw,26px)}
+ .about{padding:clamp(72px,7vw,130px) 0}
+ .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:4vw;align-items:start}
+ .about h2{font-size:clamp(22px,1.7vw,32px);margin-top:.5em}
+ .about p{font-size:clamp(40px,4.3vw,92px)}
+ .foot{padding:clamp(40px,4vw,80px) 0 28px}
+ .foot .wrap{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:end;gap:0 4vw}
+ .bye{font-size:min(9.3vw,205px);margin-bottom:.12em;white-space:nowrap}
+ .write{margin:0;font-size:clamp(26px,2.65vw,58px)}
+ .reach{padding-bottom:1.6vw}
+ .foot .end{grid-column:1/-1;margin-top:28px}
+ .more .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:4vw;align-items:start}
+ .panel{padding-top:34px}
+ .lead{max-width:none;font-size:clamp(20px,1.5vw,30px);margin-bottom:34px}
+ #quests,#articles,#posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 clamp(32px,3.4vw,72px)}
+ #posts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .post{grid-template-columns:clamp(84px,7.6vw,170px) minmax(0,1fr);gap:4px clamp(18px,1.6vw,34px);padding:30px 0 40px}
+ .post h3{font-size:clamp(25px,2.1vw,46px)}
+ .post p,.post .end{font-size:clamp(17px,1.32vw,28px)}
+ .more{border-top:2px solid #000;padding:44px 0 64px}
+ .more h2{font-size:clamp(28px,2.4vw,46px)}
+ .more ul{margin-top:30px}
+}
+</style>
+<style>
+/* Glass: see-through, blurred behind, bright rim, soft shadow */
+html{scroll-padding-top:104px}
+.top{position:sticky;top:12px;z-index:50;width:auto;max-width:none;margin:12px calc(max(16px,4vw) - 8px) 0;padding:0 22px;min-height:58px;border-radius:99px;
+ background:linear-gradient(165deg,#ffffff66,#ffffff1f 45%,#ffffff4d);
+ -webkit-backdrop-filter:blur(5px) saturate(1.8);backdrop-filter:blur(5px) saturate(1.8);
+ box-shadow:inset 0 1.500px 1px #fff,inset 0 -1.500px 1px #ffffffb0,inset 3px 0 6px -3px #fff,inset -3px 0 6px -3px #fff,0 0 0 1px #0000001c,0 10px 30px -6px #00000038}
+.post a.go{border:0;color:#000;width:48px;height:48px;
+ background:radial-gradient(circle at 32% 18%,#ffffffe6 0 8%,#ffffff00 46%),linear-gradient(160deg,color-mix(in srgb,var(--c) 8%,#fff),color-mix(in srgb,var(--c) 34%,#fff));
+ box-shadow:inset 0 1.500px 1px #ffffffe6,inset 0 -5px 9px -4px #ffffffd0,inset 0 0 0 1px #ffffff80,0 0 0 1px color-mix(in srgb,var(--c) 55%,#0000),0 6px 14px -4px color-mix(in srgb,var(--c) 60%,#0006);
+ transition:transform .2s cubic-bezier(.2,1.600,.4,1)}
+.post a.go:active{transform:scale(.92);background-color:transparent;color:#000}
+@media(hover:hover){.post a.go:hover{transform:scale(1.100);color:#000;background:radial-gradient(circle at 32% 18%,#ffffffe6 0 8%,#ffffff00 46%),linear-gradient(160deg,color-mix(in srgb,var(--c) 40%,#fff),color-mix(in srgb,var(--c) 80%,#fff))}}
+.glass{-webkit-backdrop-filter:blur(1.100cqw) saturate(1.350) brightness(1.060);backdrop-filter:blur(1.100cqw) saturate(1.350) brightness(1.060);
+ background:linear-gradient(112deg,#fff0 30%,#ffffff6e 38%,#ffffff1f 47%,#fff0 47.500%,#fff0 56%,#ffffff40 57%,#fff0 64%),linear-gradient(transparent 30%,var(--g1) 30%,var(--g2) 66%,var(--g3) 90%)}
+@media(min-width:1000px){.top{margin-inline:calc(7vw - 24px);padding:0 24px;min-height:62px}}
+@media(max-width:480px){.top{margin-inline:8px;padding:0 18px}.top nav{gap:18px}}
+@media(prefers-reduced-transparency:reduce){.top{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+<style>
+/* The front flap is hinged at the bottom and tips open toward you */
+.folder .flap{position:absolute;inset:0;transform-origin:50% 100%;transform:perspective(190cqw) rotateX(0deg);transition:transform .55s cubic-bezier(.25,1.450,.45,1)}
+.flap>*{position:absolute}
+.folder:hover .flap,.folder:focus-visible .flap,.folder.open .flap{transform:perspective(190cqw) rotateX(-48deg)}
+.folder:focus-visible .p3{--y:-29%;--r:-7deg}.folder:focus-visible .p2{--y:-9%;--r:-1deg}.folder:focus-visible .p1{--y:16%;--r:5deg}
+.folder:focus-visible .pic span{opacity:1}
+/* A white glow keeps words readable on the clearer glass */
+.top a{text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px #fff,0 0 14px #fff}
+.name{text-shadow:0 0 .12em #fff,0 0 .25em #fff,0 0 .45em #fff,0 0 .7em #ffffffcc}
+</style>
+<style>
+/* The poodle */
+.dog{transform-origin:50% 95.500%;position:fixed;left:0;top:0;z-index:40;width:clamp(76px,9.500vw,150px);aspect-ratio:210/172;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;will-change:transform}
+.dog svg{display:block;width:100%;height:100%;overflow:visible}
+.torso{transform-origin:72px 112px;transition:transform .2s}.lg,.kn{transition:transform .2s}
+.tail{transform-origin:55px 84px;animation:wag .3s ease-in-out infinite alternate}
+.head{transform-origin:140px 78px;transition:transform .3s}.ear{transition:transform .25s}
+.eyes{transform-origin:150px 50px;animation:blink 4.200s infinite}.gaze{transform:translate(var(--gx,0px),var(--gy,0px));transition:transform .15s}.shut{display:none}
+@keyframes wag{from{transform:rotate(-20deg)}to{transform:rotate(22deg)}}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+/* one full stride: foot pushes back on the ground, then folds at the knee and swings forward */
+@keyframes thigh{0%,100%{transform:rotate(-34deg)}50%{transform:rotate(32deg)}}
+@keyframes shin{0%,45%,100%{transform:rotate(4deg)}74%{transform:rotate(66deg)}}
+@keyframes bounce{0%,100%{transform:translateY(2px) rotate(1.500deg)}50%{transform:translateY(-6px) rotate(-2.500deg)}}
+@keyframes flop1{0%,100%{transform:rotate(4deg)}50%{transform:rotate(26deg)}}@keyframes flop2{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-26deg)}}
+@keyframes curious{0%,42%,100%{transform:none}50%,90%{transform:rotate(-13deg) translateY(1px)}}
+@keyframes pant{from{transform:none}to{transform:scaleY(1.180)}}
+@keyframes wave{from{transform:rotate(-78deg)}to{transform:rotate(-104deg)}}
+.tongue{transform-origin:153px 80px;animation:pant .28s ease-in-out infinite alternate}
+.run .lg{animation:thigh .38s linear infinite}.run .kn{animation:shin .38s linear infinite}
+.run .lf2,.run .lb1,.run .lf2 .kn,.run .lb1 .kn{animation-delay:-.19s}
+.run .torso{animation:bounce .19s ease-in-out infinite}.run .e1{animation:flop1 .19s ease-in-out infinite}.run .e2{animation:flop2 .19s ease-in-out infinite}
+.air .lf1,.air .lf2{transform:rotate(-58deg)}.air .lf1 .kn,.air .lf2 .kn{transform:rotate(18deg)}.air .lb1,.air .lb2{transform:rotate(48deg)}.air .lb1 .kn,.air .lb2 .kn{transform:rotate(14deg)}
+.air .sh{opacity:0}.air .torso{transform:rotate(-6deg)}.air .e1{transform:rotate(44deg)}.air .e2{transform:rotate(-44deg)}
+.sit .torso,.paw .torso{transform:translateY(15px) rotate(-20deg)}.sit .lb1,.sit .lb2,.paw .lb1,.paw .lb2{transform:translateY(15px) rotate(-60deg)}.sit .lb1 .kn,.sit .lb2 .kn,.paw .lb1 .kn,.paw .lb2 .kn{transform:rotate(60deg)}
+.sit .head{animation:curious 3.400s ease-in-out infinite}.paw .head{transform:rotate(6deg)}
+.paw .lf1{animation:wave .26s ease-in-out infinite alternate}.paw .lf1 .kn{transform:rotate(-14deg)}
+.bow .torso{transform:rotate(19deg)}.bow .lf1,.bow .lf2{transform:translateY(20px) rotate(-38deg)}.bow .lf1 .kn,.bow .lf2 .kn{transform:rotate(-46deg)}.bow .head{transform:rotate(-24deg)}.bow .tail{animation-duration:.13s}
+.curl,.zz{display:none}.nap .stand,.nap .lg,.nap .eyes,.nap .open{display:none}.nap .curl,.nap .shut,.nap .zz{display:block}
+.nap .curl{transform-origin:90px 164px;animation:breathe 1.900s ease-in-out infinite alternate}
+.nap .head{animation:doze 1.900s ease-in-out infinite alternate}.nap .sh{transform-origin:104px 164px;transform:scaleX(1.250)}
+@keyframes breathe{from{transform:none}to{transform:scale(1.012,1.050)}}
+@keyframes doze{from{transform:translate(-3px,68px) rotate(9deg)}to{transform:translate(-3px,66.500px) rotate(8deg)}}
+.zz text{font:22px "Lilita One","Arial Black",sans-serif;transform:translate(168px,74px) scaleX(-1);opacity:0;animation:zed 3.600s linear infinite}.zz text:nth-child(2){animation-delay:-1.200s}.zz text:nth-child(3){animation-delay:-2.400s}
+@keyframes zed{0%{opacity:0;transform:translate(172px,78px) scale(-.5,.5)}20%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(196px,22px) scale(-1.250,1.250)}}
+@media(prefers-reduced-motion:reduce){.nap .head{transform:translate(-3px,68px) rotate(9deg)}.zz text:nth-child(2){opacity:1;transform:translate(182px,56px) scaleX(-1)}}
+.dog.full .open{display:none}
+.ball{position:fixed;left:0;top:0;z-index:41;width:clamp(50px,3.600vw,64px);aspect-ratio:1;padding:9px;border:0;background:none;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform}
+.ball svg{display:block;width:100%;height:100%;overflow:visible}.ball.held{cursor:grabbing;z-index:60}
+.ball.none{visibility:hidden}.ball:focus-visible{border-radius:50%;outline-offset:0}
+#seam{transform-origin:20px 20px}
+.ball span{position:absolute;right:0;bottom:100%;padding:7px 12px;border-radius:12px 12px 2px 12px;background:#000;color:#fff;font:400 15px/1.1 "Lilita One","Arial Black",sans-serif;white-space:nowrap;pointer-events:none}
+.napper{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+</style>
+<button class="ball" id="ball" type="button" aria-label="Throw the ball for Paris"><span id="hint">Throw me!</span><svg viewBox="0 0 40 40" aria-hidden="true"><g id="seam"><circle cx="20" cy="20" r="17" fill="#F2BF3F" stroke="#000" stroke-width="4"/><path d="M8 9q12 11 0 22M32 9q-12 11 0 22" fill="none" stroke="#fff" stroke-width="3"/></g></svg></button>
+<button class="dog sit" id="dog" type="button" aria-label="Paris the poodle. Throw a ball for him"><svg viewBox="0 0 210 172" aria-hidden="true">
+<ellipse class="sh" cx="104" cy="164" rx="60" ry="5.500" fill="#000" opacity=".16"/>
+<g class="lg lb2" style="transform-origin:84px 106px"><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="84" cy="112" rx="14" ry="17"/><path d="M90.6 112a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M89 119.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M84.5 125.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M78.5 127.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M72.5 125.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M68 119.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M66.4 112a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M68 104.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M72.5 98.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M78.5 96.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M84.5 98.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M89 104.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0"/></g><g class="kn" style="transform-origin:84px 130px"><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="85" cy="143" rx="8.6" ry="15"/><path d="M87.4 143a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M86.3 150.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M83.3 155.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M79.4 156.3a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M75.8 153.1a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M73.7 146.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M73.7 139.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M75.8 132.9a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M79.4 129.7a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M83.3 130.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M86.3 135.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0"/><ellipse cx="88" cy="156" rx="11" ry="6.5"/><path d="M94.1 156a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M92.6 158.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M88.4 160.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M83 161.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M78 160a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M75.1 157.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M75.1 154.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M78 152a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M83 150.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M88.4 151.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M92.6 153.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0"/></g></g></g><g class="lg lb2" style="transform-origin:84px 106px"><g fill="#9B6535"><ellipse cx="84" cy="112" rx="14" ry="17"/><path d="M90.6 112a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M89 119.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M84.5 125.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M78.5 127.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M72.5 125.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M68 119.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M66.4 112a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M68 104.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M72.5 98.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M78.5 96.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M84.5 98.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M89 104.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0"/></g><path d="M77.5 109.5a3.6 3.6 0 1 1 5.4 2.2M85.5 118.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#7C4E26" stroke-width="2.3" stroke-linecap="round"/><g class="kn" style="transform-origin:84px 130px"><g fill="#9B6535"><ellipse cx="85" cy="143" rx="8.6" ry="15"/><path d="M87.4 143a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M86.3 150.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M83.3 155.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M79.4 156.3a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M75.8 153.1a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M73.7 146.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M73.7 139.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M75.8 132.9a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M79.4 129.7a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M83.3 130.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M86.3 135.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0"/><ellipse cx="88" cy="156" rx="11" ry="6.5"/><path d="M94.1 156a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M92.6 158.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M88.4 160.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M83 161.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M78 160a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M75.1 157.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M75.1 154.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M78 152a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M83 150.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M88.4 151.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M92.6 153.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0"/></g><path d="M80.5 141.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#7C4E26" stroke-width="2.3" stroke-linecap="round"/><path d="M91 155.500v4M95 154.500v4" stroke="#000" stroke-width="2" stroke-linecap="round"/></g></g><g class="lg lf2" style="transform-origin:139px 106px"><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="139" cy="113" rx="10" ry="17"/><path d="M142.2 113a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M141.1 120.6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M138.1 126.2a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M134 128.2a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M129.9 126.2a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M126.9 120.6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M125.8 113a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M126.9 105.4a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M129.9 99.8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M134 97.8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M138.1 99.8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M141.1 105.4a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/></g><g class="kn" style="transform-origin:139px 130px"><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="139" cy="143" rx="8.6" ry="15"/><path d="M141.4 143a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M140.3 150.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M137.3 155.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M133.4 156.3a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M129.8 153.1a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M127.7 146.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M127.7 139.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M129.8 132.9a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M133.4 129.7a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M137.3 130.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M140.3 135.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0"/><ellipse cx="143" cy="156" rx="11" ry="6.5"/><path d="M149.1 156a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M147.6 158.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M143.4 160.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M138 161.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M133 160a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M130.1 157.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M130.1 154.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M133 152a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M138 150.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M143.4 151.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M147.6 153.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0"/></g></g></g><g class="lg lf2" style="transform-origin:139px 106px"><g fill="#9B6535"><ellipse cx="139" cy="113" rx="10" ry="17"/><path d="M142.2 113a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M141.1 120.6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M138.1 126.2a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M134 128.2a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M129.9 126.2a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M126.9 120.6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M125.8 113a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M126.9 105.4a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M129.9 99.8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M134 97.8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M138.1 99.8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M141.1 105.4a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/></g><path d="M135.5 119.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#7C4E26" stroke-width="2.3" stroke-linecap="round"/><g class="kn" style="transform-origin:139px 130px"><g fill="#9B6535"><ellipse cx="139" cy="143" rx="8.6" ry="15"/><path d="M141.4 143a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M140.3 150.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M137.3 155.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M133.4 156.3a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M129.8 153.1a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M127.7 146.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M127.7 139.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M129.8 132.9a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M133.4 129.7a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M137.3 130.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M140.3 135.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0"/><ellipse cx="143" cy="156" rx="11" ry="6.5"/><path d="M149.1 156a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M147.6 158.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M143.4 160.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M138 161.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M133 160a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M130.1 157.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M130.1 154.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M133 152a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M138 150.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M143.4 151.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M147.6 153.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0"/></g><path d="M135.5 141.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#7C4E26" stroke-width="2.3" stroke-linecap="round"/><path d="M146 155.500v4M150 154.500v4" stroke="#000" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class="torso stand"><g class="tail"><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="47" cy="72" rx="11" ry="11"/><path d="M51 72a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M48.8 77.9a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M43.4 81a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M37.2 80a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M33.2 75.1a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M33.2 68.9a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M37.2 64a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M43.4 63a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M48.8 66.1a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0"/><ellipse cx="54" cy="82" rx="6" ry="6"/><path d="M55.3 82a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M53.5 85.7a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M49.4 86.7a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M46.2 84.1a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M46.2 79.9a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M49.4 77.3a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M53.5 78.3a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0"/></g></g><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="70" cy="94" rx="25" ry="23"/><path d="M86.2 94a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M84.5 101.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M79.6 108.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M72.2 113.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M63.5 114.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M54.8 113.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M47.4 108.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M42.5 101.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M40.8 94a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M42.5 86.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M47.4 79.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M54.8 74.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M63.5 73.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M72.2 74.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M79.6 79.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M84.5 86.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0"/><ellipse cx="98" cy="92" rx="30" ry="23"/><path d="M119.2 92a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M117.6 99.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M112.7 105.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M105.4 109.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M96.3 112.4a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M86.7 112.4a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M77.6 109.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M70.3 105.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M65.4 99.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M63.8 92a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M65.4 84.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M70.3 78.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M77.6 74.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M86.7 71.6a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M96.3 71.6a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M105.4 74.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M112.7 78.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M117.6 84.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0"/><ellipse cx="126" cy="90" rx="22" ry="24"/><path d="M139.2 90a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M137.5 98.8a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M132.7 106.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M125.6 110.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M117.4 111.6a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M109.6 108.8a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M103.5 102.8a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M100.2 94.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M100.2 85.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M103.5 77.2a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M109.6 71.2a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M117.4 68.4a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M125.6 69.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M132.7 73.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M137.5 81.2a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0"/><ellipse cx="136" cy="74" rx="17" ry="16"/><path d="M144.9 74a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M142.9 81a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M137.4 86a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M130 87.9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M122.6 86a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M117.1 81a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M115.1 74a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M117.1 67a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M122.5 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M130 60.1a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M137.4 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M142.9 67a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/></g></g>
+<g class="lg lb1" style="transform-origin:68px 106px"><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="68" cy="112" rx="14" ry="17"/><path d="M74.6 112a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M73 119.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M68.5 125.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M62.5 127.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M56.5 125.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M52 119.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M50.4 112a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M52 104.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M56.5 98.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M62.5 96.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M68.5 98.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M73 104.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0"/></g><g class="kn" style="transform-origin:68px 130px"><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="69" cy="143" rx="8.6" ry="15"/><path d="M71.4 143a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M70.3 150.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M67.3 155.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M63.4 156.3a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M59.8 153.1a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M57.7 146.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M57.7 139.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M59.8 132.9a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M63.4 129.7a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M67.3 130.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M70.3 135.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0"/><ellipse cx="72" cy="156" rx="11" ry="6.5"/><path d="M78.1 156a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M76.6 158.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M72.4 160.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M67 161.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M62 160a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M59.1 157.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M59.1 154.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M62 152a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M67 150.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M72.4 151.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M76.6 153.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0"/></g></g></g><g class="lg lf1" style="transform-origin:125px 106px"><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="125" cy="113" rx="10" ry="17"/><path d="M128.2 113a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M127.1 120.6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M124.1 126.2a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M120 128.2a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M115.9 126.2a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M112.9 120.6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M111.8 113a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M112.9 105.4a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M115.9 99.8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M120 97.8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M124.1 99.8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M127.1 105.4a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/></g><g class="kn" style="transform-origin:125px 130px"><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="125" cy="143" rx="8.6" ry="15"/><path d="M127.4 143a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M126.3 150.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M123.3 155.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M119.4 156.3a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M115.8 153.1a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M113.7 146.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M113.7 139.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M115.8 132.9a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M119.4 129.7a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M123.3 130.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M126.3 135.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0"/><ellipse cx="129" cy="156" rx="11" ry="6.5"/><path d="M135.1 156a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M133.6 158.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M129.4 160.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M124 161.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M119 160a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M116.1 157.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M116.1 154.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M119 152a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M124 150.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M129.4 151.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M133.6 153.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0"/></g></g></g>
+<g class="torso stand"><g class="tail"><g fill="#CB9155"><ellipse cx="47" cy="72" rx="11" ry="11"/><path d="M51 72a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M48.8 77.9a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M43.4 81a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M37.2 80a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M33.2 75.1a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M33.2 68.9a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M37.2 64a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M43.4 63a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M48.8 66.1a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0"/><ellipse cx="54" cy="82" rx="6" ry="6"/><path d="M55.3 82a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M53.5 85.7a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M49.4 86.7a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M46.2 84.1a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M46.2 79.9a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M49.4 77.3a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M53.5 78.3a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0"/></g><path d="M41.5 70.5a3.6 3.6 0 1 1 5.4 2.2M46.5 78.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#9B6535" stroke-width="2.3" stroke-linecap="round"/></g>
+<g fill="#CB9155"><ellipse cx="70" cy="94" rx="25" ry="23"/><path d="M86.2 94a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M84.5 101.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M79.6 108.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M72.2 113.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M63.5 114.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M54.8 113.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M47.4 108.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M42.5 101.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M40.8 94a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M42.5 86.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M47.4 79.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M54.8 74.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M63.5 73.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M72.2 74.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M79.6 79.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M84.5 86.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0"/><ellipse cx="98" cy="92" rx="30" ry="23"/><path d="M119.2 92a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M117.6 99.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M112.7 105.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M105.4 109.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M96.3 112.4a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M86.7 112.4a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M77.6 109.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M70.3 105.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M65.4 99.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M63.8 92a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M65.4 84.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M70.3 78.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M77.6 74.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M86.7 71.6a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M96.3 71.6a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M105.4 74.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M112.7 78.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M117.6 84.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0"/><ellipse cx="126" cy="90" rx="22" ry="24"/><path d="M139.2 90a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M137.5 98.8a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M132.7 106.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M125.6 110.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M117.4 111.6a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M109.6 108.8a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M103.5 102.8a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M100.2 94.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M100.2 85.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M103.5 77.2a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M109.6 71.2a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M117.4 68.4a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M125.6 69.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M132.7 73.9a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M137.5 81.2a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0"/><ellipse cx="136" cy="74" rx="17" ry="16"/><path d="M144.9 74a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M142.9 81a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M137.4 86a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M130 87.9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M122.6 86a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M117.1 81a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M115.1 74a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M117.1 67a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M122.5 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M130 60.1a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M137.4 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M142.9 67a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/></g>
+<ellipse cx="96" cy="105" rx="34" ry="10" fill="#9B6535" opacity=".2"/>
+<path d="M58.5 85.5a3.6 3.6 0 1 1 5.4 2.2M69.5 80.5a3.6 3.6 0 1 1 5.4 2.2M81.5 77.5a3.6 3.6 0 1 1 5.4 2.2M93.5 75.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#E9C08A" stroke-width="2.6" stroke-linecap="round"/><path d="M54.5 97.5a3.6 3.6 0 1 1 5.4 2.2M66.5 93.5a3.6 3.6 0 1 1 5.4 2.2M78.5 91.5a3.6 3.6 0 1 1 5.4 2.2M90.5 89.5a3.6 3.6 0 1 1 5.4 2.2M84.5 104.5a3.6 3.6 0 1 1 5.4 2.2M72.5 105.5a3.6 3.6 0 1 1 5.4 2.2M96.5 102.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#9B6535" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M108 68Q101 92 109 116Q115 119 122 116Q114 92 122 66Z" fill="#2B8C8E" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<path d="M115 88Q134 83 149 91L147 102Q132 95 116 99Z" fill="#2B8C8E" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<path d="M112 72Q107 92 113 113M121 92.500Q134 89.500 146 95.500" fill="none" stroke="#E4F6F2" stroke-width="2" stroke-dasharray="4.500 3.500"/>
+</g>
+<g class="lg lb1" style="transform-origin:68px 106px"><g fill="#CB9155"><ellipse cx="68" cy="112" rx="14" ry="17"/><path d="M74.6 112a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M73 119.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M68.5 125.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M62.5 127.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M56.5 125.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M52 119.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M50.4 112a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M52 104.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M56.5 98.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M62.5 96.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M68.5 98.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M73 104.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0"/></g><path d="M61.5 109.5a3.6 3.6 0 1 1 5.4 2.2M69.5 118.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#9B6535" stroke-width="2.3" stroke-linecap="round"/><g class="kn" style="transform-origin:68px 130px"><g fill="#CB9155"><ellipse cx="69" cy="143" rx="8.6" ry="15"/><path d="M71.4 143a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M70.3 150.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M67.3 155.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M63.4 156.3a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M59.8 153.1a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M57.7 146.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M57.7 139.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M59.8 132.9a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M63.4 129.7a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M67.3 130.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M70.3 135.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0"/><ellipse cx="72" cy="156" rx="11" ry="6.5"/><path d="M78.1 156a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M76.6 158.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M72.4 160.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M67 161.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M62 160a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M59.1 157.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M59.1 154.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M62 152a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M67 150.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M72.4 151.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M76.6 153.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0"/></g><path d="M64.5 141.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#9B6535" stroke-width="2.3" stroke-linecap="round"/><path d="M75 155.500v4M79 154.500v4" stroke="#000" stroke-width="2" stroke-linecap="round"/></g></g><g class="lg lf1" style="transform-origin:125px 106px"><g fill="#CB9155"><ellipse cx="125" cy="113" rx="10" ry="17"/><path d="M128.2 113a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M127.1 120.6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M124.1 126.2a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M120 128.2a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M115.9 126.2a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M112.9 120.6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M111.8 113a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M112.9 105.4a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M115.9 99.8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M120 97.8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M124.1 99.8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M127.1 105.4a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/></g><path d="M121.5 119.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#9B6535" stroke-width="2.3" stroke-linecap="round"/><g class="kn" style="transform-origin:125px 130px"><g fill="#CB9155"><ellipse cx="125" cy="143" rx="8.6" ry="15"/><path d="M127.4 143a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M126.3 150.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M123.3 155.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M119.4 156.3a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M115.8 153.1a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M113.7 146.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M113.7 139.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M115.8 132.9a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M119.4 129.7a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M123.3 130.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M126.3 135.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0"/><ellipse cx="129" cy="156" rx="11" ry="6.5"/><path d="M135.1 156a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M133.6 158.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M129.4 160.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M124 161.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M119 160a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M116.1 157.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M116.1 154.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M119 152a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M124 150.8a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M129.4 151.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M133.6 153.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0"/></g><path d="M121.5 141.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#9B6535" stroke-width="2.3" stroke-linecap="round"/><path d="M132 155.500v4M136 154.500v4" stroke="#000" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class="curl"><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="86" cy="122" rx="56" ry="38"/><path d="M133.2 122a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M132.2 129a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M129.1 135.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M124.2 141.8a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M117.5 147.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M109.3 151.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M100.1 155a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M90 157a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M79.5 157.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M69 157a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M58.9 155a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M49.7 151.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M41.5 147.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M34.8 141.8a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M29.9 135.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M26.8 129a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M25.8 122a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M26.8 115a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M29.9 108.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M34.8 102.2a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M41.5 96.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M49.7 92.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M58.9 89a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M69 87a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M79.5 86.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M90 87a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M100.1 89a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M109.3 92.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M117.5 96.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M124.2 102.2a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M129.1 108.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M132.2 115a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0"/><ellipse cx="62" cy="130" rx="30" ry="27"/><path d="M83.9 130a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M82.7 137.3a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M79.1 144a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M73.4 149.5a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M66.2 153.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M58.1 154.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M49.8 154.3a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M42.1 151.6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M35.5 146.9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M30.9 140.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M28.4 133.7a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M28.4 126.3a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M30.9 119.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M35.5 113.1a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M42 108.4a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M49.8 105.7a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M58.1 105.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M66.2 106.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M73.4 110.5a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M79.1 116a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M82.7 122.7a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/><ellipse cx="118" cy="132" rx="26" ry="26"/><path d="M135.9 132a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M134.6 139.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M130.9 146.7a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M125.1 152a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M117.9 155.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M110 155.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M102.4 153.9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M95.8 149.6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M91 143.4a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M88.4 135.9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M88.4 128.1a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M91 120.6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M95.8 114.4a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M102.4 110.1a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M110 108.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M117.9 108.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M125.1 112a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M130.9 117.3a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M134.6 124.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/></g><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="36" cy="149" rx="12" ry="10.5"/><path d="M41.2 149a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M39.3 154.1a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M34.2 157.3a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M27.8 157.3a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M22.7 154.1a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M20.8 149a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M22.7 143.9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M27.8 140.7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M34.2 140.7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M39.3 143.9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/></g><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="150" cy="157" rx="25" ry="6.5"/><path d="M169.6 157a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M168.3 158.7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M164.6 160.1a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M158.9 161.3a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M151.8 161.9a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M144.1 162.1a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M136.5 161.7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M130 160.8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M125.2 159.4a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M122.7 157.8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M122.7 156.2a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M125.2 154.6a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M130 153.2a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M136.5 152.3a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M144.1 151.9a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M151.8 152.1a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M158.9 152.7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M164.6 153.9a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M168.3 155.3a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/></g><g fill="#CB9155"><ellipse cx="86" cy="122" rx="56" ry="38"/><path d="M133.2 122a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M132.2 129a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M129.1 135.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M124.2 141.8a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M117.5 147.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M109.3 151.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M100.1 155a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M90 157a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M79.5 157.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M69 157a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M58.9 155a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M49.7 151.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M41.5 147.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M34.8 141.8a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M29.9 135.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M26.8 129a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M25.8 122a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M26.8 115a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M29.9 108.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M34.8 102.2a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M41.5 96.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M49.7 92.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M58.9 89a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M69 87a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M79.5 86.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M90 87a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M100.1 89a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M109.3 92.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M117.5 96.7a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M124.2 102.2a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M129.1 108.3a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M132.2 115a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0"/><ellipse cx="62" cy="130" rx="30" ry="27"/><path d="M83.9 130a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M82.7 137.3a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M79.1 144a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M73.4 149.5a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M66.2 153.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M58.1 154.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M49.8 154.3a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M42.1 151.6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M35.5 146.9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M30.9 140.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M28.4 133.7a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M28.4 126.3a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M30.9 119.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M35.5 113.1a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M42 108.4a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M49.8 105.7a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M58.1 105.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M66.2 106.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M73.4 110.5a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M79.1 116a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M82.7 122.7a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/><ellipse cx="118" cy="132" rx="26" ry="26"/><path d="M135.9 132a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M134.6 139.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M130.9 146.7a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M125.1 152a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M117.9 155.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M110 155.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M102.4 153.9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M95.8 149.6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M91 143.4a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M88.4 135.9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M88.4 128.1a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M91 120.6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M95.8 114.4a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M102.4 110.1a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M110 108.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M117.9 108.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M125.1 112a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M130.9 117.3a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M134.6 124.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/></g>
+<ellipse cx="92" cy="148" rx="48" ry="9" fill="#9B6535" opacity=".22"/>
+<path d="M66.5 89.5a3.6 3.6 0 1 1 5.4 2.2M80.5 84.5a3.6 3.6 0 1 1 5.4 2.2M94.5 85.5a3.6 3.6 0 1 1 5.4 2.2M108.5 91.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#E9C08A" stroke-width="2.6" stroke-linecap="round"/><path d="M58.5 103.5a3.6 3.6 0 1 1 5.4 2.2M74.5 100.5a3.6 3.6 0 1 1 5.4 2.2M90.5 99.5a3.6 3.6 0 1 1 5.4 2.2M104.5 107.5a3.6 3.6 0 1 1 5.4 2.2M92.5 115.5a3.6 3.6 0 1 1 5.4 2.2M118.5 113.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#9B6535" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M112 86Q98 108 104 132L118 134Q114 110 127 92Z" fill="#2B8C8E" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M117 93Q107 111 111 129" fill="none" stroke="#E4F6F2" stroke-width="2" stroke-dasharray="4.5 3.5"/>
+<g fill="#CB9155"><ellipse cx="62" cy="131" rx="27" ry="25"/><path d="M80.9 131a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M79.6 138.4a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M75.6 145.1a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M69.6 150.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M62.1 153.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M53.9 153.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M46 152a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M39.1 147.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M34.1 141.9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M31.4 134.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M31.4 127.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M34.1 120.1a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M39.1 114.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M46 110a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M53.9 108.2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M62.1 108.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M69.6 111.8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M75.6 116.9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M79.6 123.6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/></g><path d="M36 124Q42 100 66 104 90 109 90 132 89 146 78 152" fill="none" stroke="#9B6535" stroke-width="3" stroke-linecap="round"/><path d="M52.5 119.5a3.6 3.6 0 1 1 5.4 2.2M66.5 123.5a3.6 3.6 0 1 1 5.4 2.2M56.5 133.5a3.6 3.6 0 1 1 5.4 2.2M70.5 137.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#9B6535" stroke-width="2.3" stroke-linecap="round"/>
+<g fill="#CB9155"><ellipse cx="36" cy="149" rx="12" ry="10.5"/><path d="M41.2 149a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M39.3 154.1a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M34.2 157.3a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M27.8 157.3a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M22.7 154.1a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M20.8 149a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M22.7 143.9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M27.8 140.7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M34.2 140.7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M39.3 143.9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/></g><path d="M28.5 147.5a3.6 3.6 0 1 1 5.4 2.2M36.5 153.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#9B6535" stroke-width="2.3" stroke-linecap="round"/><g fill="#CB9155"><ellipse cx="150" cy="157" rx="25" ry="6.5"/><path d="M169.6 157a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M168.3 158.7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M164.6 160.1a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M158.9 161.3a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M151.8 161.9a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M144.1 162.1a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M136.5 161.7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M130 160.8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M125.2 159.4a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M122.7 157.8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M122.7 156.2a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M125.2 154.6a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M130 153.2a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M136.5 152.3a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M144.1 151.9a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M151.8 152.1a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M158.9 152.7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M164.6 153.9a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M168.3 155.3a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/></g><path d="M166 157v5M171 156v5" stroke="#000" stroke-width="2" stroke-linecap="round"/></g>
+<g class="zz" fill="#000"><text x="0" y="0">z</text><text x="0" y="0">z</text><text x="0" y="0">Z</text></g>
+<g class="torso"><g class="head">
+<g class="ear e1" style="transform-origin:122px 45px"><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="118" cy="58" rx="10.5" ry="17" transform="rotate(10 118 58)"/><path d="M121.3 59.5a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M118.9 66.8a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M114.8 71.7a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M110.2 72.9a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M106.2 70.2a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M104.1 64.2a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M104.3 56.5a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M106.7 49.2a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M110.8 44.3a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M115.4 43.1a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M119.4 45.8a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M121.5 51.8a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0"/><ellipse cx="113" cy="75" rx="12" ry="11"/><path d="M118 75a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M116 80.4a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M110.9 83.7a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M104.7 83.7a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M99.6 80.4a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M97.6 75a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M99.6 69.6a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M104.7 66.3a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M110.9 66.3a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M116 69.6a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0"/></g></g><g class="ear e2" style="transform-origin:180px 45px"><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="183" cy="58" rx="10.5" ry="17" transform="rotate(-10 183 58)"/><path d="M186.3 56.5a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M186.5 64.2a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M184.4 70.2a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M180.4 72.9a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M175.8 71.7a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M171.7 66.8a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M169.3 59.5a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M169.1 51.8a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M171.2 45.8a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M175.2 43.1a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M179.8 44.3a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M183.9 49.2a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0"/><ellipse cx="188" cy="75" rx="12" ry="11"/><path d="M193 75a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M191 80.4a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M185.9 83.7a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M179.7 83.7a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M174.6 80.4a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M172.6 75a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M174.6 69.6a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M179.7 66.3a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M185.9 66.3a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M191 69.6a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0"/></g></g><g fill="#000" stroke="#000" stroke-width="6"><ellipse cx="150" cy="43" rx="32" ry="25"/><path d="M173.6 43a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M172.2 50.1a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M167.9 56.4a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M161.3 61.5a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M153 64.7a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M143.8 65.8a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M134.6 64.7a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M126.3 61.5a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M119.7 56.4a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M115.4 50.1a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M114 43a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M115.4 35.9a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M119.7 29.6a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M126.3 24.5a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M134.6 21.3a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M143.8 20.2a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M153 21.3a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M161.3 24.5a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M167.9 29.6a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M172.2 35.9a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0"/><ellipse cx="151" cy="62" rx="28" ry="18"/><path d="M171.6 62a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M170 67.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M165.5 72.3a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M158.5 75.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M150 77.8a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M141 77.8a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M132.5 75.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M125.5 72.3a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M121 67.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M119.4 62a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M121 56.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M125.5 51.7a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M132.5 48.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M141 46.2a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M150 46.2a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M158.5 48.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M165.5 51.7a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M170 56.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0"/><ellipse cx="142" cy="74" rx="12.5" ry="9.5" transform="rotate(-14 142 74)"/><path d="M148.4 71.3a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M147.7 76a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M143.9 80a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M138.1 82.1a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M132.2 81.6a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M128 78.7a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M126.9 74.4a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M129.3 69.9a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M134.3 66.7a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M140.4 65.8a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M145.6 67.6a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0"/><ellipse cx="165" cy="74" rx="12.5" ry="9.5" transform="rotate(14 165 74)"/><path d="M171.4 76.7a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M168.6 80.4a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M163.4 82.2a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M157.3 81.3a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M152.3 78.1a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M149.9 73.6a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M151 69.3a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M155.2 66.4a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M161.1 65.9a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M166.9 68a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M170.7 72a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0"/><ellipse cx="153.5" cy="85" rx="9" ry="6"/><path d="M157.6 85a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M155.8 88a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M151.2 89.7a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M146 89.1a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M142.6 86.6a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M142.6 83.4a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M146 80.9a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M151.2 80.3a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M155.8 82a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0"/></g>
+<g fill="#CB9155"><ellipse cx="150" cy="43" rx="32" ry="25"/><path d="M173.6 43a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M172.2 50.1a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M167.9 56.4a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M161.3 61.5a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M153 64.7a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M143.8 65.8a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M134.6 64.7a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M126.3 61.5a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M119.7 56.4a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M115.4 50.1a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M114 43a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M115.4 35.9a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M119.7 29.6a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M126.3 24.5a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M134.6 21.3a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M143.8 20.2a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M153 21.3a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M161.3 24.5a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M167.9 29.6a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0M172.2 35.9a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0"/><ellipse cx="151" cy="62" rx="28" ry="18"/><path d="M171.6 62a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M170 67.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M165.5 72.3a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M158.5 75.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M150 77.8a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M141 77.8a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M132.5 75.9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M125.5 72.3a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M121 67.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M119.4 62a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M121 56.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M125.5 51.7a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M132.5 48.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M141 46.2a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M150 46.2a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M158.5 48.1a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M165.5 51.7a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M170 56.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0"/></g><g opacity=".8"><g fill="#E9C08A"><ellipse cx="146" cy="27" rx="21" ry="7"/><path d="M160.8 27a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M158.9 29.3a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M153.5 31.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M145.7 32.3a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M137.1 32.3a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M129.3 31.2a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M123.9 29.3a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M122 27a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M123.9 24.7a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M129.3 22.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M137.1 21.7a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M145.7 21.7a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M153.5 22.8a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0M158.9 24.7a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0"/></g></g>
+<g opacity=".38"><g fill="#9B6535"><ellipse cx="139" cy="54" rx="8" ry="6.5"/><path d="M142.4 54a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M140.8 57.4a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M136.8 59.2a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M132.2 58.6a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M129.2 55.8a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M129.2 52.2a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M132.2 49.4a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M136.8 48.8a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M140.8 50.6a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0"/><ellipse cx="168" cy="54" rx="8" ry="6.5"/><path d="M171.4 54a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M169.8 57.4a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M165.8 59.2a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M161.2 58.6a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M158.2 55.8a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M158.2 52.2a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M161.2 49.4a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M165.8 48.8a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0M169.8 50.6a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0"/></g></g>
+<g fill="#AC6D35"><ellipse cx="153.5" cy="61" rx="12" ry="9"/><path d="M160.1 61a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M158.4 65.1a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M153.9 67.9a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M148 68.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M142.6 66.7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M139.3 63.1a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M139.3 58.9a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M142.6 55.3a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M148 53.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M153.9 54.1a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M158.4 56.9a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/></g>
+<g class="ear e1" style="transform-origin:122px 45px"><g fill="#BC8047"><ellipse cx="118" cy="58" rx="10.5" ry="17" transform="rotate(10 118 58)"/><path d="M121.3 59.5a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M118.9 66.8a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M114.8 71.7a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M110.2 72.9a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M106.2 70.2a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M104.1 64.2a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M104.3 56.5a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M106.7 49.2a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M110.8 44.3a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M115.4 43.1a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M119.4 45.8a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M121.5 51.8a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0"/><ellipse cx="113" cy="75" rx="12" ry="11"/><path d="M118 75a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M116 80.4a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M110.9 83.7a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M104.7 83.7a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M99.6 80.4a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M97.6 75a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M99.6 69.6a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M104.7 66.3a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M110.9 66.3a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M116 69.6a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0"/></g><path d="M127 47Q130 62 123 80" fill="none" stroke="#9B6535" stroke-width="2.6" stroke-linecap="round"/><path d="M111.5 57.5a3.6 3.6 0 1 1 5.4 2.2M108.5 68.5a3.6 3.6 0 1 1 5.4 2.2M115.5 73.5a3.6 3.6 0 1 1 5.4 2.2M105.5 79.5a3.6 3.6 0 1 1 5.4 2.2M113.5 84.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#9B6535" stroke-width="2.2" stroke-linecap="round"/></g><g class="ear e2" style="transform-origin:180px 45px"><g fill="#BC8047"><ellipse cx="183" cy="58" rx="10.5" ry="17" transform="rotate(-10 183 58)"/><path d="M186.3 56.5a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M186.5 64.2a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M184.4 70.2a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M180.4 72.9a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M175.8 71.7a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M171.7 66.8a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M169.3 59.5a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M169.1 51.8a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M171.2 45.8a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M175.2 43.1a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M179.8 44.3a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M183.9 49.2a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0"/><ellipse cx="188" cy="75" rx="12" ry="11"/><path d="M193 75a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M191 80.4a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M185.9 83.7a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M179.7 83.7a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M174.6 80.4a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M172.6 75a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M174.6 69.6a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M179.7 66.3a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M185.9 66.3a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0M191 69.6a5.2 5.2 0 1 0 10.4 0a5.2 5.2 0 1 0 -10.4 0"/></g><path d="M175 47Q172 62 179 80" fill="none" stroke="#9B6535" stroke-width="2.6" stroke-linecap="round"/><path d="M181.5 57.5a3.6 3.6 0 1 1 5.4 2.2M186.5 68.5a3.6 3.6 0 1 1 5.4 2.2M179.5 73.5a3.6 3.6 0 1 1 5.4 2.2M189.5 79.5a3.6 3.6 0 1 1 5.4 2.2M183.5 84.5a3.6 3.6 0 1 1 5.4 2.2" fill="none" stroke="#9B6535" stroke-width="2.2" stroke-linecap="round"/></g>
+<g fill="#E9C08A"><ellipse cx="137" cy="43.5" rx="7" ry="2.6" transform="rotate(-10 137 43.5)"/><path d="M140.1 42.5a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0M138.6 43.9a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0M134.5 45.1a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0M130.2 45.4a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0M128.3 44.5a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0M129.8 43.1a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0M133.9 41.9a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0M138.2 41.6a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0"/><ellipse cx="170" cy="43.5" rx="7" ry="2.6" transform="rotate(10 170 43.5)"/><path d="M173.1 44.5a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0M171.2 45.4a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0M166.9 45.1a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0M162.8 43.9a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0M161.3 42.5a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0M163.2 41.6a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0M167.5 41.9a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0M171.6 43.1a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0"/></g>
+<g fill="#AC6D35"><ellipse cx="153.5" cy="85" rx="9" ry="6"/><path d="M157.6 85a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M155.8 88a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M151.2 89.7a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M146 89.1a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M142.6 86.6a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M142.6 83.4a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M146 80.9a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M151.2 80.3a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M155.8 82a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0"/></g>
+<g class="open"><path d="M143 78Q153.5 74 164 78Q163 90 153.5 90T143 78Z" fill="#3E1019"/><path class="tongue" d="M146.5 80H160.5V93A7 7 0 01146.5 93Z" fill="#F07F97" stroke="#000" stroke-width="2.2"/><path class="tongue" d="M153.5 82V92" stroke="#C9506B" stroke-width="1.8" stroke-linecap="round"/></g>
+<g fill="#E9C08A"><ellipse cx="142" cy="74" rx="12.5" ry="9.5" transform="rotate(-14 142 74)"/><path d="M148.4 71.3a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M147.7 76a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M143.9 80a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M138.1 82.1a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M132.2 81.6a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M128 78.7a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M126.9 74.4a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M129.3 69.9a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M134.3 66.7a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M140.4 65.8a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M145.6 67.6a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0"/><ellipse cx="165" cy="74" rx="12.5" ry="9.5" transform="rotate(14 165 74)"/><path d="M171.4 76.7a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M168.6 80.4a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M163.4 82.2a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M157.3 81.3a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M152.3 78.1a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M149.9 73.6a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M151 69.3a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M155.2 66.4a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M161.1 65.9a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M166.9 68a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0M170.7 72a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0"/></g>
+<path d="M133 72q1 7 6 9M137 68q0 6 4 9M174 72q-1 7-6 9M170 68q0 6-4 9" fill="none" stroke="#CF9C61" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M137 82Q148 86 153.5 77 159 86 170 82M153.5 72V77" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M144 62Q144 57.5 153.5 57.5T163 62Q163 72 153.5 73T144 62Z" fill="#17100E"/><ellipse cx="150" cy="60.5" rx="3.6" ry="1.5" fill="#fff" opacity=".75"/><path d="M149 67q1.5-2 3 0M155 67q1.5-2 3 0" fill="none" stroke="#5A4742" stroke-width="1.7" stroke-linecap="round"/>
+<g class="eyes"><g class="gaze"><circle cx="139" cy="53" r="5.6"/><circle cx="168" cy="53" r="5.6"/><circle cx="139" cy="54.5" r="3.2" fill="#4A2611"/><circle cx="168" cy="54.5" r="3.2" fill="#4A2611"/><g fill="#fff"><circle cx="141" cy="50.9" r="1.9"/><circle cx="170" cy="50.9" r="1.9"/><circle cx="137.3" cy="55.6" r=".9"/><circle cx="166.3" cy="55.6" r=".9"/></g></g></g>
+<path class="shut" d="M133 53q6 5 12 0M162 53q6 5 12 0" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+</g></g>
+</svg></button>
+<style>
+.who img{display:block;width:calc(100% - 14px);max-width:520px;height:auto;border:4px solid #000;border-radius:18px;box-shadow:1px 1px 0 #000,2px 2px 0 #000,3px 3px 0 #000,4px 4px 0 #000,5px 5px 0 #000,6px 6px 0 #000,7px 7px 0 #000,8px 8px 0 #000,9px 9px 0 #000,10px 10px 0 #000,11px 11px 0 #000,12px 12px 0 #000}
+@media(max-width:999px){.who{margin-bottom:40px}}
+@media(min-width:1000px){.about .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,2.4fr);gap:5vw}.about .who h2{margin:0 0 22px}.about p{font-size:clamp(36px,3.9vw,84px)}.who img{max-width:none}}
+</style>
 <script>
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>innerHeight*.7)},{passive:true});
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}})},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+{
+const $=i=>document.getElementById(i);
+/* Tilt each big letter a little so the headline bounces */
+const TILT=[-3,2.500,-1.500,3,-2.500,1.500],LIFT=[0,-.025,.02,-.015,.025];
+document.querySelectorAll('.l1,.l2,.l3,.bye').forEach((e,k)=>{const t=e.textContent;if(e.matches('.bye'))e.setAttribute('aria-label',t);
+ e.innerHTML=[...t.trimEnd()].map((c,i)=>c===' '?' ':`<span class="ch" aria-hidden="true" style="--a:${TILT[(i+k*2)%6]}deg;--dy:${LIFT[(i+k)%5]}em">${c}</span>`).join('')});
+
+/* ---------- EDIT YOUR CONTENT HERE ---------- */
+/* pics: the three cards in each folder, back to front. To use a photo, put its data: address in place of the drawing name. */
+const FOLDERS=[
+ {id:'side-quests',name:'Side Quests',sub:'GitHub projects',c:'#3BA56B',l:'#E2F5E9',pics:[['github','chevrons'],['hindi ai','hindi'],['ai footprint','bottle']]},
+ {id:'do-you-read',name:'Do you read?',sub:'Substack articles',c:'#F2BF3F',l:'#FFF6DC',pics:[['newsletter','mail'],['ai footprint','bottle'],['my master\u2019s','campus']]},
+ {id:'pointless-but-fun',name:'Pointless but Fun',sub:'Hardware projects',c:'#C81E63',l:'#FBE3EC',pics:[['muchi','muchi'],['lipgloss','gloss'],['paris runner','lcd']]}];
+/* Each project: title, line, language, link, picture */
+const QUESTS=[
+ {t:'AI footprint',p:'A dashboard that estimates how much water and electricity my chatbot habit uses.',tech:'HTML and Python',url:'https://github.com/ayushisahu222/ai-footprint',art:'bottle'},
+ {t:'Hindi LLM autoresearch',p:'An AI that trains a small Hindi language model, tests it and tries again by itself. Built on work by Andrej Karpathy and trevin-creator.',tech:'Python',url:'https://github.com/ayushisahu222/hindi-llm-autoresearch',art:'hindi'}];
+/* Newest article first */
+const ARTICLES=[
+ {t:'Apparently, I’m Doing a Master’s',p:'A Brief History of Questionable Choices',when:'19 September 2026',url:'https://lipglossandlinux.substack.com/p/apparently-im-doing-a-masters',art:'campus'},
+ {t:'Building an AI Usage Footprint Tracker',p:'I measured my own AI habit and discovered the hidden cost behind my prompts.',when:'2 August 2026',url:'https://lipglossandlinux.substack.com/p/building-an-ai-usage-footprint-tracker',art:'bottle'}];
+/* insta and code are links; leave either one out if there isn't one */
+const CODE='https://github.com/ayushisahu222/hardware-projects/tree/HEAD/',INSTA='https://www.instagram.com/lipglossandlinux/';
+const POSTS=[
+ {t:'Paris Runner',p:'A jumping game on a tiny two-line screen. Press the button to help Paris clear the sticks.',tech:'Arduino Uno',insta:INSTA+'reel/DhNckWESich/',code:CODE+'jump_game',art:'lcd'},
+ {t:'Lipgloss detector',p:'A stand that glows and plays a chime when you put your lipgloss on it.',tech:'Arduino Uno',code:CODE+'lipgloss_detector',art:'gloss'},
+ {t:'Muchi',p:'A desk buddy in a toy brick house. It reminds me to drink water and shows the weather.',tech:'',insta:INSTA+'p/DZCQNOcE8yp/',art:'muchi'}];
+/* -------------------------------------------- */
+
+/* Pictures on the cards, 400 by 270 */
+const each=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const WORD=['11110011100111100111001111','10010100101001000100010000','11110111101111000100011110','10000100101010000100000001','10000100101001001110111110'];
+const wave=(y,c)=>`<path d="M-20 ${y}q35-34 70 0t70 0 70 0 70 0 70 0 70 0 70 0V300H-20z" fill="${c}"/>`;
+const SCENE={
+chevrons:`<rect width="400" height="270" fill="#C81E63"/>${['#F2BF3F','#FFFFFF','#EDB3AC','#000000'].map((c,i)=>`<path d="M${22+i*88} 30l74 105-74 105" stroke="${c}" stroke-width="38" fill="none"/>`).join('')}`,
+bottle:`<rect width="400" height="270" fill="#EDB3AC"/><circle cx="292" cy="84" r="58" fill="#C9231F"/>${wave(110,'#FFFFFF')+wave(142,'#7FD0A3')+wave(174,'#3BA56B')+wave(206,'#1F6B43')+wave(238,'#000000')}`,
+hindi:`<rect width="400" height="270" fill="#F2BF3F"/><rect width="400" height="34" y="0" fill="#C9231F"/><text x="200" y="252" text-anchor="middle" fill="#000" style="font:700 270px 'Noto Sans Devanagari','Kohinoor Devanagari','Nirmala UI',sans-serif">\u0905</text>`,
+campus:`<rect width="400" height="270" fill="#C9231F"/>${each(8,i=>{const x=(i%4)*100+50,y=Math.floor(i/4)*135,c=[['#F2BF3F','#C81E63','#000000'],['#EDB3AC','#000000','#F2BF3F']][(i+Math.floor(i/4))%2];return [44,30,15].map((w,k)=>`<path d="M${x-w} ${y+135}V${y+54}a${w} ${w} 0 01${2*w} 0V${y+135}z" fill="${c[k]}"/>`).join('')})}`,
+mail:`<rect width="400" height="270" fill="#3BA56B"/><path d="M0 270L200 110 400 270z" fill="#EDB3AC"/><path d="M0 0L200 170 400 0z" fill="#000"/><path d="M0 0L200 136 400 0z" fill="#F2BF3F"/><circle cx="200" cy="132" r="34" fill="#C81E63"/>`,
+lcd:`<rect width="400" height="270" fill="#8CCB5E"/>${each(26*9,i=>{const x=i%26,y=Math.floor(i/26),on=y>1&&y<7?WORD[y-2][x]=='1':y==8&&(x%7==3);return `<rect x="${5+x*15}" y="${68+y*15}" width="13" height="13" fill="#12330F" opacity="${on?1:.09}"/>`})}<path d="M0 0h400v48H0zM0 222h400v48H0z" fill="#000"/><g fill="#F2BF3F">${each(16,i=>`<circle cx="${20+i*24}" cy="24" r="7"/>`)}</g>`,
+gloss:`<rect width="400" height="270" fill="#F2BF3F"/>${[[190,'#F6D06B'],[150,'#EDB3AC'],[110,'#E8729C'],[70,'#C81E63']].map(([q,c])=>`<circle cx="200" cy="135" r="${q}" fill="${c}"/>`).join('')}<path d="M178 18h44v104h-44z" fill="#000"/><path d="M170 122h60v112a14 14 0 01-14 14h-32a14 14 0 01-14-14z" fill="#C9231F"/><path d="M182 136v92" stroke="#fff" stroke-width="7"/>`,
+muchi:`${each(24,i=>{const x=i%6,y=Math.floor(i/6),c=['#C81E63','#F2BF3F','#3BA56B','#C9231F','#EDB3AC'][(x*2+y*3)%5];return `<rect x="${x*67}" y="${y*67.5}" width="68" height="68" fill="${c}"/><circle cx="${x*67+36}" cy="${y*67.5+37}" r="21" fill="#000" opacity=".2"/><circle cx="${x*67+33}" cy="${y*67.5+33}" r="21" fill="${c}"/>`})}<rect x="134" y="67" width="134" height="136" fill="#000"/><path d="M201 92q34 42 34 62a34 34 0 01-68 0q0-20 34-62z" fill="#fff"/>`};
+
+/* Folder: back, three picture cards, frosted front and label */
+const BACK='M0 77Q0 47 30 47H208C246 47 246 0 290 0H470Q500 0 500 30V343Q500 373 470 373H30Q0 373 0 343Z';
+const FRONT='M1 145Q1 115 31 115H178C214 115 212 158 252 158H469Q499 158 499 188V343Q499 372 469 372H31Q1 372 1 343Z';
+const pathEl=document.createElementNS('http://www.w3.org/2000/svg','path');pathEl.setAttribute('d',FRONT);
+const LEN=pathEl.getTotalLength();
+const CLIP='polygon('+Array.from({length:160},(_,i)=>{const p=pathEl.getPointAtLength(LEN*i/160);return (p.x/5).toFixed(2)+'% '+(p.y/3.75).toFixed(2)+'%'}).join()+')';
+const pic=([cap,art],i)=>`<span class="pic p${3-i}">${art.startsWith('data:')?`<img src="${art}" alt="" style="width:100%;height:100%;object-fit:cover">`:`<svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice">${SCENE[art]}</svg>`}<span>${cap}</span></span>`;
+const folder=f=>`<li><a class="folder" href="#${f.id}" aria-label="Open ${f.name}, ${f.sub}">
+<svg class="shape" viewBox="0 0 500 375" aria-hidden="true"><path d="${BACK}" fill="${f.c}"/><path d="${BACK}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/></svg>
+${f.pics.map(pic).join('')}
+<span class="flap"><span class="glass" style="clip-path:${CLIP};--g1:${f.c}14;--g2:${f.l}40;--g3:${f.l}b8"></span>
+<svg class="shape" viewBox="0 0 500 375" aria-hidden="true"><path d="${FRONT}" fill="none" stroke="${f.c}" stroke-opacity=".5" stroke-width="2"/><path d="M5 180V145Q5 119 31 119H178C211 119 210 162 252 162H469Q495 162 495 188V215" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".85"/><path d="M9 330Q10 364 40 364H200" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".7"/></svg>
+<span class="name">${f.name}<small>${f.sub}</small></span></span></a></li>`;
+const fill=(sel,list)=>document.querySelector(`[data-folders=${sel}]`).innerHTML=list.map(folder).join('');
+fill('all',FOLDERS);
+
+/* Show the folder named in the address, or the home page */
+const show=first=>{
+ const h=location.hash.slice(1),f=FOLDERS.find(x=>x.id===h);
+ if(h==='contact'){if(!first||true)$('contact').scrollIntoView();return}
+ $('home').hidden=!!f;$('more').hidden=!f;
+ FOLDERS.forEach(x=>$(x.id).hidden=x!==f);
+ document.querySelectorAll('.folder.open').forEach(e=>e.classList.remove('open'));
+ if(f){fill('other',FOLDERS.filter(x=>x!==f));scrollTo(0,0);$(f.id).querySelector('h2').focus({preventScroll:true})}
+ else if(h==='about')$('about').scrollIntoView();
+ else if(!first)scrollTo(0,0);
+};
+addEventListener('hashchange',()=>show(false));show(true);
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.folder');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ e.preventDefault();a.classList.add('open');
+ setTimeout(()=>location.hash=a.getAttribute('href'),matchMedia('(prefers-reduced-motion:reduce)').matches?0:650);
+});
+
+/* Side Quests, articles and the list on the home page */
+const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const ICON={
+code:'<path d="M8 6.5L2.5 12 8 17.5M16 6.5l5.500 5.500-5.500 5.500M13.800 4l-3.600 16"/>',
+read:'<path d="M12 6.500C9.500 4.800 6 4.500 2.500 5v13.500c3.500-.5 7-.2 9.500 1.500 2.500-1.700 6-2 9.500-1.500V5C18 4.500 14.500 4.800 12 6.500zM12 6.500V20"/>'};
+const go=(url,icon,words)=>url?`<a class="go" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${words}" title="${words}">${icon==='insta'?'<i class="ig" aria-hidden="true">\uf16d</i>':`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[icon]}</svg>`}</a>`:'';
+const art=a=>`<svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENE[a]}</svg>`;
+const row=(x,meta,links)=>`<article class="post">${art(x.art)}<div><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p></div><div class="end">${meta?`<span>${esc(meta)}</span>`:''}<div class="gos">${links}</div></div></article>`;
+const quest=q=>row(q,q.tech,go(q.url,'code',esc(q.t)+': get the code on GitHub'));
+const article=a=>row(a,a.when,go(a.url,'read',esc(a.t)+': read on Substack'));
+const build=b=>row(b,b.tech,go(b.insta,'insta',esc(b.t)+': see it on Instagram')+go(b.code,'code',esc(b.t)+': get the code on GitHub'));
+$('quests').innerHTML=QUESTS.map(quest).join('');
+$('articles').innerHTML=ARTICLES.map(article).join('');
+
+$('posts').innerHTML=POSTS.map(build).join('');
+/* Home page: the newest one from each folder. Keep each list above in newest-first order. */
+$('all').innerHTML=[quest(QUESTS[0]),article(ARTICLES[0]),build(POSTS[0])].map((r,i)=>{const f=FOLDERS[i];return `<div class="group" style="--c:${f.c};--t:${i===2?'#fff':'#000'}"><h3><a href="#${f.id}">${f.name}</a></h3>${r}</div>`}).join('');
+
+
+/* ---------- The poodle: runs, jumps on folders, plays and fetches ---------- */
+{
+const dog=$('dog'),ball=$('ball'),nap=$('nap'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const rnd=(a,b)=>a+Math.random()*(b-a),W=()=>dog.offsetWidth,H=()=>dog.offsetHeight,floor=()=>innerHeight-4;
+let x=innerWidth*.12,y=floor(),dir=1,on=null,act=null,b={x:innerWidth*.67,y:floor()-20,vx:0,vy:0,mode:'idle',home:innerWidth*.67},sleepy=calm.matches,last=0,squash=0,face=1;
+try{if(localStorage.getItem('poodle-nap')==='1')sleepy=true}catch{}
+const pose=p=>{const c='dog '+p+(b&&b.mode==='carried'?' full':'');if(dog.className!==c)dog.className=c};
+let eye=[innerWidth/2,innerHeight/2];addEventListener('pointermove',e=>{eye=[e.clientX,e.clientY]},{passive:true});
+const inside=v=>Math.max(W()*.55,Math.min(innerWidth-W()*.55,v));
+/* Things on screen that she can stand on */
+const spots=()=>[...document.querySelectorAll('.folder,.who img,.group>h3,.post>svg,.view .tab')].filter(e=>{const q=e.getBoundingClientRect();return q.width&&q.top>84+H()*.95&&q.top<innerHeight-50&&q.left>=0&&q.right<=innerWidth+4});
+const hop=(tx,el,up)=>{const x0=x,y0=y;dir=tx<x-4?-1:tx>x+4?1:dir;act={t:0,d:Math.min(1050,480+Math.hypot(tx-x,(el?el.getBoundingClientRect().top:floor())-y)*.75),k:'air',step(p){const y1=el&&el.isConnected&&el.offsetParent!==null?el.getBoundingClientRect().top:floor();x=x0+(tx-x0)*p;y=y0+(y1-y0)*p-(up||Math.max(60,70+(y0-y1)*.35))*4*p*(1-p)},end(){on=el&&el.offsetParent!==null?{el,dx:x-el.getBoundingClientRect().left}:null;if(!on)y=floor()}}};
+const run=(tx,then)=>{const x0=x;tx=inside(tx);dir=tx<x?-1:1;act={t:0,d:Math.max(120,Math.abs(tx-x)*2.700),k:'run',step(p){x=x0+(tx-x0)*p},end:then}};
+const still=(k,d)=>{act={t:0,d,k,step(){},end(){}}};
+/* Two happy hops, always upright */
+const cheer=()=>{act={t:0,d:760,k:'air',step(p){const q=p*2%1;y=(on?on.el.getBoundingClientRect().top:floor())-(p<.5?95:60)*4*q*(1-q)*(W()/150)},end(){}}};
+/* mode: idle on the floor, held by the visitor, loose after a throw, or carried back */
+const loose=(vx,vy)=>{b.vx=vx;b.vy=vy;b.mode='loose';if(act&&act.k!=='air')act=null;$('hint').hidden=true;try{localStorage.setItem('poodle-ball','1')}catch{}};
+const toss=()=>{if(b.mode!=='idle')return;b.home=b.x;const d=b.x>innerWidth/2?-1:1;loose(d*rnd(.45,.8)*Math.max(1,innerWidth/900),-1.25)};
+const speed=()=>.5*W()/110;
+const go=(to,done)=>({k:'run',go(dt){const t=inside(to()),d=t-x,m=speed()*dt;if(Math.abs(d)>3)dir=d<0?-1:1;x+=Math.abs(d)<m?d:Math.sign(d)*m;return done(Math.abs(d)<=m)}});
+const fetchIt=()=>{act=go(()=>b.x,near=>{if(b.mode!=='loose')return true;
+  if(Math.abs(b.x-x)<W()*.62&&b.y>floor()-H()*.75){b.mode='carried';return true}return false})};
+const bring=()=>{act=go(()=>b.home,near=>{if(b.mode!=='carried')return true;if(near){b.vx=dir*.04;b.vy=-.25;b.mode='idle';act=null;cheer();return false}return false})};
+const think=()=>{
+ if(b.mode==='held'){dir=b.x<x?-1:1;return still(on?'sit':'bow',260)}
+ if(b.mode==='loose'||b.mode==='carried'){if(on)return hop(inside(x+(b.x<x?-1:1)*W()*1.2),null);return b.mode==='loose'?fetchIt():bring()}
+ const q=Math.random();
+ if(on){if(q<.22)return still('sit',rnd(1400,3000));if(q<.3)return still('paw',1500);if(q<.45)return still('bow',900);if(q<.55)return cheer();
+  const o=spots().filter(e=>e!==on.el&&Math.abs(e.getBoundingClientRect().left-x)<innerWidth*.6);
+  if(q<.78&&o.length){const e=o[Math.random()*o.length|0],g=e.getBoundingClientRect();return hop(inside(g.left+g.width*.5),e)}
+  return hop(inside(x+(Math.random()<.5?-1:1)*rnd(1,2)*W()),null)}
+ if(q<.34){const o=spots();if(o.length){const e=o[Math.random()*o.length|0],g=e.getBoundingClientRect(),c=inside(g.left+g.width*.5),from=inside(c+(x<c?-1:1)*W()*1.300);return run(from,()=>{const n=e.getBoundingClientRect();if(e.offsetParent!==null&&n.top>84+H()*.95&&n.top<innerHeight-50)hop(inside(n.left+n.width*.5),e)})}}
+ if(q<.62)return run(rnd(0,innerWidth),()=>{});
+ if(q<.72)return hop(inside(x+dir*W()*1.400),null,90*W()/130);
+ if(q<.80)return cheer();
+ if(q<.86)return still('bow',1000);
+ if(q<.93)return still('paw',1500);
+ still('sit',rnd(1400,3000))};
+const draw=()=>{dog.style.transform=`translate(${x-W()/2}px,${y-H()*.955}px) scale(${face*(1+squash*.1)},${1-squash*.13})`;
+ const to=b.mode==='loose'||b.mode==='held'?[b.x,b.y]:eye,dx=(to[0]-x)*dir,dy=to[1]-(y-H()*.65),l=Math.hypot(dx,dy)||1;
+ dog.style.setProperty('--gx',(dx/l*2.2).toFixed(1)+'px');dog.style.setProperty('--gy',(dy/l*1.8).toFixed(1)+'px')};
+const frame=t=>{
+ const dt=Math.min(40,t-last||16);last=t;squash=Math.max(0,squash-dt/170);face+=Math.max(-dt/70,Math.min(dt/70,dir-face));
+ if(sleepy){act=null;b.mode='idle';b.y=floor()-20;ball.classList.add('none');on=null;x=inside(innerWidth-W()*.7);y=floor();dir=-1;face=-1;pose('nap');draw();return}
+ if(on&&!(act&&act.k==='air')){const q=on.el.getBoundingClientRect();
+  if(on.el.offsetParent===null||q.top<84+H()*.5||q.top>innerHeight-20){y=Math.max(90+H(),Math.min(y,floor()));on=null;hop(inside(x),null,30)}else{y=q.top;x=q.left+on.dx}}
+ else if(!act||act.k!=='air')y=floor();
+ ball.classList.remove('none');
+ if(b.mode==='loose'||b.mode==='idle'){const R=ball.offsetWidth/2-7,f=floor()-R;b.vy+=.0022*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
+  if(b.y>f){b.y=f;b.vy*=-.62;b.vx*=.86;if(Math.abs(b.vy)<.16){b.vy=0;b.vx*=.94}}
+  if(b.y<R+4){b.y=R+4;b.vy=Math.abs(b.vy)*.6}
+  if(b.x<R+4||b.x>innerWidth-R-4){b.vx*=-.8;b.x=Math.max(R+4,Math.min(innerWidth-R-4,b.x))}}
+ if(!act)think();
+ if(act&&act.go){const a=act;pose('run');if(a.go(dt)&&act===a)act=null}
+ else if(act){const a=act;a.t+=dt;const p=Math.min(1,a.t/a.d);a.step(p);pose(a.k);if(p>=1){if(act===a)act=null;if(a.k==='air')squash=1;a.end&&a.end()}}
+ if(b.mode==='carried'){b.x=x+dir*W()*.235;b.y=y-H()*.44}
+ ball.style.transform=`translate(${b.x-ball.offsetWidth/2}px,${b.y-ball.offsetHeight/2}px) scale(${b.mode==='carried'?.72:1})`;$('seam').style.transform=`rotate(${b.x*2}deg)`;
+ draw();requestAnimationFrame(frame)};
+const label=()=>{nap.textContent=sleepy?'Wake up Paris':'Ask him to sleep'};
+const wake=v=>{const was=sleepy;sleepy=v;label();try{localStorage.setItem('poodle-nap',v?'1':'0')}catch{}if(was&&!v)requestAnimationFrame(frame)};
+nap.onclick=()=>wake(!sleepy);
+dog.onclick=()=>{if(sleepy)return wake(false);if(!(act&&act.k==='air')){toss();cheer()}};
+/* Grab the ball, fling it, and let go. A plain tap or Enter tosses it. */
+let trail=[],from=null,moved=false;
+ball.onpointerdown=e=>{if(e.button)return;e.preventDefault();ball.setPointerCapture(e.pointerId);from=[e.clientX,e.clientY];moved=false;b.home=b.mode==='carried'?b.home:b.x;b.mode='held';b.vx=b.vy=0;trail=[[e.timeStamp,e.clientX,e.clientY]];ball.classList.add('held')};
+ball.onpointermove=e=>{if(!from)return;if(Math.hypot(e.clientX-from[0],e.clientY-from[1])>7)moved=true;const m=ball.offsetWidth/2;b.x=Math.max(m,Math.min(innerWidth-m,e.clientX));b.y=Math.max(m,Math.min(innerHeight-m,e.clientY));trail.push([e.timeStamp,e.clientX,e.clientY]);trail=trail.filter(p=>e.timeStamp-p[0]<110)};
+const drop=e=>{if(!from)return;from=null;ball.classList.remove('held');b.mode='idle';if(!moved)return toss();
+ const p=trail[0],dt=Math.max(16,e.timeStamp-p[0]),lim=(v,m)=>Math.max(-m,Math.min(m,v));loose(lim((e.clientX-p[1])/dt,2.6),lim((e.clientY-p[2])/dt,2.2))};
+ball.onpointerup=drop;ball.onpointercancel=drop;ball.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();toss()}};
+try{if(localStorage.getItem('poodle-ball'))$('hint').hidden=true}catch{}
+addEventListener('resize',()=>{x=inside(x);b.x=Math.min(b.x,innerWidth-30);b.home=Math.min(b.home,innerWidth-30);if(sleepy)frame(0)});
+label();requestAnimationFrame(frame);
+}
+}
 </script>
 </body>
 </html>
